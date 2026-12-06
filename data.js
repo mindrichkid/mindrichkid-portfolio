@@ -16,14 +16,19 @@ export const NAV = [
   { label: 'Contact', href: '#contact', id: 'contact' },
 ]
 
-// The five YouTube Shorts (IDs taken from the exact links provided)
-export const VIDEOS = [
-  { n: '01', id: 'wR4R98-mZ9Q' },
-  { n: '02', id: 'zokpOxgaO_Q' },
-  { n: '03', id: '_-eXWipfsBA' },
-  { n: '04', id: 'ROgambBBeHw' },
-  { n: '05', id: 'HNLWayULb_Y' },
-].map((v) => ({ ...v, url: `https://youtube.com/shorts/${v.id}` }))
+// ── Websites shown in "My Work" ──────────────────────────
+// To add another website: upload its .html file to the repo (same place as
+// this file), then add one more block below with the same file name.
+export const WEBSITES = [
+  {
+    file: 'iron-plus-gym.html',
+    title: 'Iron Plus Gym',
+    type: 'Gym Website',
+    description:
+      'A complete responsive gym website with programs, trainers, pricing plans, a BMI calculator and a WhatsApp join form.',
+    features: ['Fully Responsive', 'Pricing Plans', 'BMI Calculator', 'WhatsApp Booking'],
+  },
+]
 
 export const HERO_STATS = [
   'Video Editing',

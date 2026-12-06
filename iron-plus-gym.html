@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Plus Gym</title>
+<meta name="description" content="Iron Plus Gym: weight loss, muscle gain, yoga, cardio, CrossFit and personal training. Join now or book a free trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<!--
+  EDIT THESE BEFORE PUBLISHING:
+  1. Everything in [SQUARE BRACKETS] (prices, names, address, phone, years).
+  2. Photos: replace each <div class="ph">...</div> with <img src="photo.jpg" alt="..."> (upload the photos to the same repo).
+  3. WhatsApp number: search for WHATSAPP_NUMBER in the script at the bottom.
+-->
+<style>
+:root{--bg:#0E0D0C;--bg2:#131110;--surface:#171513;--line:#2A2622;--text:#F4F0EB;--soft:#CFC8C0;--muted:#A8A099;--body:#B9B1A8;--accent:#FF5A1F;--display:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:88px 24px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.row>*{min-width:0}
+.col{display:flex;flex-direction:column}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0}
+h2{font-weight:800;font-size:clamp(40px,5.5vw,68px);line-height:.95;text-wrap:balance}
+h3{font-weight:700;font-size:30px;letter-spacing:.03em}
+p{margin:0}
+.sec{border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.head{display:flex;flex-direction:column;gap:16px;max-width:640px;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;font-family:inherit;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn-fill{background:var(--accent);color:#0E0D0C}
+.btn-line{border-color:var(--text);color:var(--text);font-weight:600}
+.btn-dark{background:#0E0D0C;color:var(--text);font-weight:600}
+.btn-lg{min-height:52px;padding:0 32px;font-size:17px}
+.ph{display:flex;align-items:flex-end;padding:14px;font-size:12px;color:var(--muted);background:linear-gradient(150deg,#2A1A12 0%,#151210 80%);border:1px solid var(--line);border-radius:16px;width:100%}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line)}
+.nav .in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-size:15px;font-weight:500}
+.links a:not(.btn){color:var(--soft);text-decoration:none;padding:10px 0}
+.links a:not(.btn):hover{color:var(--text)}
+.links .btn{min-height:44px;padding:0 24px}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% 20%,#3A1A0C 0%,#0E0D0C 70%)}
+.hero .wrap{padding-top:72px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero h1{font-weight:800;font-size:clamp(56px,9vw,128px);line-height:.88;text-wrap:balance}
+.hero h1 span{color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.facts b{color:var(--text);font-weight:600}
+.hero-img{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid #3A2A20;background:radial-gradient(420px 380px at 60% 35%,#7A2D10 0%,#1A1310 65%)}
+.hero-img svg{position:absolute;left:50%;top:44%;width:78%;transform:translate(-50%,-50%)}
+.hero-img .cap{position:absolute;left:16px;right:16px;bottom:16px;font-size:13px;color:var(--body);background:rgba(14,13,12,.72);padding:10px 14px;border-radius:10px}
+
+/* about */
+.fac{padding:32px}
+.fac .t{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase;padding-bottom:12px}
+.fac .r{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.fac .r span:last-child{color:var(--muted);white-space:nowrap}
+
+/* programs, trainers */
+.prog{flex:1 1 320px;overflow:hidden;display:flex;flex-direction:column}
+.prog .ph{aspect-ratio:16/10;border:0;border-radius:0}
+.prog .tx{padding:24px;display:flex;flex-direction:column;gap:8px}
+.prog p{color:var(--body)}
+.tr{flex:1 1 240px;display:flex;flex-direction:column;gap:14px}
+.tr .ph{aspect-ratio:4/5}
+.tr .nm{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+.tr .xp{color:var(--accent);font-weight:600;font-size:14px}
+.tr .sp{color:var(--body);font-size:15px;padding-top:4px}
+
+/* pricing */
+.plans{align-items:stretch}
+.plan{flex:1 1 230px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.plan .pn{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.plan .pr{font-family:var(--display);font-weight:800;font-size:52px;line-height:1}
+.plan .per{color:var(--muted);font-size:14px}
+.plan .ds{color:var(--body);font-size:15px;flex:1}
+.plan.hot{background:var(--accent);color:#0E0D0C;border-color:var(--accent)}
+.plan.hot .pn,.plan.hot .ds,.plan.hot .per{color:#0E0D0C;font-weight:500}
+.plan .tag{background:#0E0D0C;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.plan .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* gallery */
+.gal{display:flex;flex-wrap:wrap;gap:16px}
+.gal .ph{flex:1 1 260px;aspect-ratio:4/3}
+.gal .vid{flex:2 1 420px;aspect-ratio:16/10;position:relative;align-items:center;justify-content:center;background:radial-gradient(500px 300px at 50% 50%,#4A200E 0%,#151210 75%)}
+.gal .vid .cap{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--body)}
+
+/* bmi */
+.bmi{padding:32px;display:flex;flex-direction:column;gap:24px}
+label{font-size:14px;font-weight:600;color:var(--soft)}
+input,select{width:100%;height:52px;padding:0 14px;background:var(--bg);border:1px solid #3A342E;border-radius:10px;color:var(--text);font-size:17px;font-family:inherit}
+select{background:var(--surface)}
+input::placeholder{color:#7C756E}
+.fld{flex:1 1 140px;display:flex;flex-direction:column;gap:6px}
+.bmi-num{font-family:var(--display);font-weight:800;font-size:80px;line-height:.9}
+.bmi-lab{font-size:20px;font-weight:700}
+.scale{position:relative;padding-top:6px}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden}
+.mark{position:absolute;top:0;width:4px;height:24px;margin-left:-2px;background:var(--text);border-radius:2px;transition:left .25s}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:8px}
+
+/* reviews */
+.rev{flex:1 1 320px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.ba{display:flex;gap:10px}
+.ba .ph{flex:1;aspect-ratio:3/4;border-radius:10px;background:#221D19;padding:10px;border:0}
+.ba .ph+.ph{background:linear-gradient(160deg,#4A200E 0%,#221D19 80%);color:var(--soft)}
+.rev .rs{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}
+.rev .by{color:var(--muted);font-size:14px}
+
+/* contact */
+.lbl{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hrs{display:flex;justify-content:space-between;gap:16px;max-width:360px;padding:8px 0;border-top:1px solid var(--line)}
+.hrs.last{border-bottom:1px solid var(--line)}
+.map{aspect-ratio:1/1;max-height:520px;width:100%;border-radius:16px;border:1px solid var(--line);background:linear-gradient(0deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),var(--surface);background-size:48px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--muted);font-size:14px}
+
+/* join */
+.join{background:var(--accent);color:#0E0D0C}
+.join .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.join h2{font-size:clamp(48px,7vw,92px);line-height:.9}
+.join .box{flex:1 1 380px;background:#0E0D0C;color:var(--text);border-radius:20px;padding:32px}
+.join form{display:flex;flex-direction:column;gap:18px}
+.join .btn{width:100%;min-height:54px;border:0}
+.done h3{font-weight:800;font-size:40px;line-height:1;color:var(--accent)}
+[hidden]{display:none!important}
+
+footer .in{max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted);text-decoration:none;margin-left:20px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.mark{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav" id="home">
+<div class="in">
+<a class="logo" href="#home">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#FF5A1F"/><circle cx="20" cy="20" r="11" fill="#0E0D0C"/><circle cx="20" cy="20" r="4" fill="#FF5A1F"/></svg>
+Iron Plus
+</a>
+<div class="links">
+<a href="#about">About</a>
+<a href="#programs">Programs</a>
+<a href="#trainers">Trainers</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+<a class="btn btn-fill" href="#join">Join Now</a>
+</div>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="wrap">
+<div class="col" style="flex:1 1 460px;gap:24px;min-width:0">
+<div class="eyebrow">Strength &middot; Cardio &middot; Coaching</div>
+<h1>Transform<br>Your <span>Body</span></h1>
+<p style="max-width:480px;font-size:18px;color:var(--body)">Train with coaches who know your name, on equipment that is always ready. Pick a goal and we build the plan.</p>
+<div class="row" style="gap:12px">
+<a class="btn btn-fill btn-lg" href="#join">Join Now</a>
+<a class="btn btn-line btn-lg" href="#join">Free Trial</a>
+</div>
+<div class="facts">
+<div>Open since <b>[YEAR]</b></div>
+<div><b>[NUMBER]</b> certified trainers</div>
+<div><b>[NUMBER]</b> sq ft training floor</div>
+</div>
+</div>
+<div style="flex:1 1 340px;min-width:0">
+<div class="hero-img">
+<svg viewBox="0 0 300 300" aria-hidden="true">
+<circle cx="150" cy="150" r="140" fill="#17130F" stroke="#4A3A30" stroke-width="3"/>
+<circle cx="150" cy="150" r="118" fill="none" stroke="#2E241D" stroke-width="2"/>
+<circle cx="150" cy="150" r="52" fill="#0E0D0C" stroke="#4A3A30" stroke-width="3"/>
+<circle cx="150" cy="150" r="18" fill="#2A211B"/>
+<text x="150" y="86" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="40" fill="#FF5A1F">20</text>
+<text x="150" y="232" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="30" letter-spacing="4" fill="#8A7B70">KG</text>
+</svg>
+<div class="cap">[Hero photo or video: a member mid-lift on your gym floor]</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div class="sec" id="about">
+<div class="wrap row" style="gap:48px">
+<div class="col" style="flex:1 1 420px;gap:20px">
+<div class="eyebrow">About Us</div>
+<h2>A gym built around real training</h2>
+<p style="color:var(--body);max-width:520px">Iron Plus opened in [YEAR] with one goal: a clean, well-equipped place where beginners feel welcome and regulars can push hard. Our coaches walk the floor, fix your form and keep your plan on track.</p>
+<p style="color:var(--body);max-width:520px">What sets us apart: [ONE THING ONLY YOUR GYM CAN SAY, for example small batches, women-only hours, 24-hour access].</p>
+</div>
+<div class="card fac" style="flex:1 1 380px;align-self:flex-start">
+<div class="t">Equipment &amp; facilities</div>
+<div class="r"><span>Free weights &amp; power racks</span><span>Strength floor</span></div>
+<div class="r"><span>Treadmills, cycles &amp; rowers</span><span>Cardio zone</span></div>
+<div class="r"><span>Rigs, kettlebells &amp; sleds</span><span>CrossFit area</span></div>
+<div class="r"><span>Mats, blocks &amp; stretch space</span><span>Yoga studio</span></div>
+<div class="r"><span>Lockers, showers &amp; drinking water</span><span>Changing rooms</span></div>
+</div>
+</div>
+</div>
+
+<!-- PROGRAMS -->
+<div class="sec alt" id="programs">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Programs</div>
+<h2>Pick the goal. We build the plan.</h2>
+</div>
+<div class="row">
+<div class="card prog"><div class="ph">[Photo: circuit training]</div><div class="tx"><h3>Weight Loss</h3><p>Calorie-burning circuits, strength work and a simple eating plan, tracked every week.</p></div></div>
+<div class="card prog"><div class="ph">[Photo: barbell training]</div><div class="tx"><h3>Muscle Gain</h3><p>Progressive strength training with free weights, built around protein and proper recovery.</p></div></div>
+<div class="card prog"><div class="ph">[Photo: yoga class]</div><div class="tx"><h3>Yoga</h3><p>Mobility, balance and breathing classes that help you recover and move better.</p></div></div>
+<div class="card prog"><div class="ph">[Photo: cardio zone]</div><div class="tx"><h3>Cardio</h3><p>Treadmills, cycles and rowers, with guided interval sessions to build your endurance.</p></div></div>
+<div class="card prog"><div class="ph">[Photo: CrossFit group workout]</div><div class="tx"><h3>CrossFit</h3><p>Coached group workouts that mix lifting, gymnastics and conditioning. Scaled to your level.</p></div></div>
+<div class="card prog"><div class="ph">[Photo: trainer coaching a member]</div><div class="tx"><h3>Personal Training</h3><p>One-on-one sessions with a plan built around your goal, your body and your schedule.</p></div></div>
+</div>
+</div>
+</div>
+
+<!-- TRAINERS -->
+<div class="sec" id="trainers">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Trainers</div>
+<h2>Coaches who stay on the floor</h2>
+</div>
+<div class="row">
+<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in strength and muscle gain</div></div></div>
+<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in weight loss and cardio</div></div></div>
+<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in CrossFit and conditioning</div></div></div>
+<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in yoga and mobility</div></div></div>
+</div>
+</div>
+</div>
+
+<!-- PRICING -->
+<div class="sec alt" id="pricing">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Membership Plans</div>
+<h2>The price you see is the price you pay</h2>
+<p style="color:var(--body)">No joining fee. No hidden charges. Every plan includes the full gym floor, the cardio zone and the changing rooms.</p>
+</div>
+<div class="row plans">
+<div class="card plan"><div class="pn">Monthly</div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / month</span></div><div class="ds">Pay month to month. Cancel any time.</div><a class="btn btn-line" href="#join">Join Now</a></div>
+<div class="card plan"><div class="pn">3 Months</div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / 3 months</span></div><div class="ds">A full quarter to build the habit and see first results.</div><a class="btn btn-line" href="#join">Join Now</a></div>
+<div class="card plan hot"><div class="top"><div class="pn">6 Months</div><div class="tag">Most popular</div></div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / 6 months</span></div><div class="ds">Long enough for a real transformation.</div><a class="btn btn-dark" href="#join">Join Now</a></div>
+<div class="card plan"><div class="pn">Yearly</div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / year</span></div><div class="ds">Lowest cost per month. Train all year round.</div><a class="btn btn-line" href="#join">Join Now</a></div>
+</div>
+</div>
+</div>
+
+<!-- GALLERY -->
+<div class="sec" id="gallery">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Gallery</div>
+<h2>Inside the gym</h2>
+</div>
+<div class="gal">
+<div class="ph vid">
+<svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Video placeholder"><circle cx="36" cy="36" r="34" fill="#FF5A1F"/><path d="M29 22 L52 36 L29 50 Z" fill="#0E0D0C"/></svg>
+<div class="cap">[Video: a 30-second walk through the gym]</div>
+</div>
+<div class="ph">[Photo: free weights area]</div>
+<div class="ph">[Photo: members training]</div>
+<div class="ph">[Photo: cardio zone]</div>
+<div class="ph">[Photo: group class in session]</div>
+<div class="ph">[Photo: yoga studio]</div>
+</div>
+</div>
+</div>
+
+<!-- BMI -->
+<div class="sec alt" id="bmi">
+<div class="wrap row" style="gap:48px;align-items:flex-start">
+<div class="col" style="flex:1 1 380px;gap:20px">
+<div class="eyebrow">BMI Calculator</div>
+<h2>Know your starting point</h2>
+<p style="color:var(--body);max-width:480px">Enter your height and weight to see your BMI and which program suits you. It is a rough guide. Your trainer does a proper assessment on day one.</p>
+</div>
+<div class="card bmi" style="flex:1 1 400px">
+<div class="row" style="gap:16px">
+<div class="fld"><label for="bmi-height">Height (cm)</label><input id="bmi-height" type="number" inputmode="decimal" min="50" max="260" value="170"></div>
+<div class="fld"><label for="bmi-weight">Weight (kg)</label><input id="bmi-weight" type="number" inputmode="decimal" min="20" max="300" value="70"></div>
+</div>
+<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px" aria-live="polite">
+<div class="bmi-num" id="bmi-num">22.4</div>
+<div class="bmi-lab" id="bmi-lab" style="color:#5FD38D">Healthy range</div>
+</div>
+<div class="scale">
+<div class="bar"><div style="width:14%;background:#6AB0FF"></div><div style="width:26%;background:#5FD38D"></div><div style="width:20%;background:#FFB020"></div><div style="width:40%;background:#FF6B6B"></div></div>
+<div class="mark" id="bmi-mark" style="left:30%"></div>
+<div class="ticks"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+</div>
+<div id="bmi-adv" style="color:var(--body);border-top:1px solid var(--line);padding-top:16px">Any program fits you. Pick the goal you care about most and we will plan around it.</div>
+<a class="btn btn-fill" href="#join">Book a Free Assessment</a>
+</div>
+</div>
+</div>
+
+<!-- REVIEWS -->
+<div class="sec" id="reviews">
+<div class="wrap">
+<div class="head">
+<div class="eyebrow">Transformations</div>
+<h2>Real members. Real results.</h2>
+</div>
+<div class="row">
+<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">Lost [X] kg in [Y] months</div><p style="color:var(--soft)">[Member review goes here, in their own words.]</p><div class="by">[Member name], [Plan] member</div></div>
+<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">Gained [X] kg muscle in [Y] months</div><p style="color:var(--soft)">[Member review goes here, in their own words.]</p><div class="by">[Member name], [Plan] member</div></div>
+<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">[Result headline]</div><p style="color:var(--soft)">[Member review goes here, in their own words.]</p><div class="by">[Member name], [Plan] member</div></div>
+</div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec alt" id="contact">
+<div class="wrap row" style="gap:48px">
+<div class="col" style="flex:1 1 380px;gap:24px">
+<div class="eyebrow">Visit Us</div>
+<h2>Come train with us</h2>
+<div class="col" style="gap:20px">
+<div><div class="lbl">Address</div><div>[Street, area, city, PIN code]</div></div>
+<div>
+<div class="lbl" style="padding-bottom:6px">Timings</div>
+<div class="hrs"><span>Monday to Saturday</span><span style="white-space:nowrap">[OPEN] &ndash; [CLOSE]</span></div>
+<div class="hrs last"><span>Sunday</span><span style="white-space:nowrap">[OPEN] &ndash; [CLOSE]</span></div>
+</div>
+<div><div class="lbl">Phone</div><div>[+91 00000 00000]</div></div>
+</div>
+<div class="row" style="gap:12px">
+<a class="btn btn-fill" id="wa-link" href="https://wa.me/91XXXXXXXXXX">Chat on WhatsApp</a>
+<a class="btn btn-line" href="https://maps.google.com">Open in Google Maps</a>
+</div>
+</div>
+<div style="flex:1 1 380px">
+<div class="map">
+<svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 2C11 2 2 11 2 22c0 15 20 32 20 32s20-17 20-32C42 11 33 2 22 2z" fill="#FF5A1F"/><circle cx="22" cy="22" r="8" fill="#0E0D0C"/></svg>
+<div>[Google Map location of your gym]</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- JOIN -->
+<div class="join" id="join">
+<div class="wrap">
+<div class="col" style="flex:1 1 380px;gap:16px">
+<h2>Start with a free trial</h2>
+<p style="font-size:18px;font-weight:500;max-width:460px">Leave your name and number. We will call you to book your first session.</p>
+</div>
+<div class="box">
+<form id="join-form">
+<div class="fld"><label for="join-name">Name</label><input id="join-name" type="text" required placeholder="Your full name" autocomplete="name"></div>
+<div class="fld"><label for="join-phone">Mobile number</label><input id="join-phone" type="tel" inputmode="tel" required placeholder="10-digit mobile number" autocomplete="tel"></div>
+<div class="fld"><label for="join-goal">Your goal</label>
+<select id="join-goal">
+<option>Weight Loss</option><option>Muscle Gain</option><option>Yoga</option><option>Cardio</option><option>CrossFit</option><option>Personal Training</option><option>Not sure yet</option>
+</select></div>
+<button type="submit" class="btn btn-fill">Join Now</button>
+</form>
+<div class="done" id="join-done" hidden aria-live="polite">
+<h3 id="done-title">You are in</h3>
+<p id="done-text" style="color:var(--soft);margin-top:12px"></p>
+</div>
+</div>
+</div>
+</div>
+
+<footer class="sec">
+<div class="in">
+<div>&copy; [YEAR] Iron Plus Gym. All rights reserved.</div>
+<div><a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+</div>
+</footer>
+
+<script>
+// ---- Set your WhatsApp number here: country code + number, no + or spaces. Example: "919876543210"
+var WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+// BMI calculator
+(function () {
+  var h = document.getElementById('bmi-height');
+  var w = document.getElementById('bmi-weight');
+  var num = document.getElementById('bmi-num');
+  var lab = document.getElementById('bmi-lab');
+  var adv = document.getElementById('bmi-adv');
+  var mark = document.getElementById('bmi-mark');
+  function calc() {
+    var hh = parseFloat(h.value), ww = parseFloat(w.value);
+    if (!(hh > 0 && ww > 0)) {
+      num.textContent = '--'; lab.textContent = 'Enter your details'; lab.style.color = '#A8A099';
+      adv.textContent = 'Add your height and weight to see your BMI.'; mark.style.left = '0%';
+      return;
+    }
+    var m = hh / 100, bmi = ww / (m * m), t, c, a;
+    if (bmi < 18.5) { t = 'Underweight'; c = '#6AB0FF'; a = 'Our Muscle Gain program, with a calorie-surplus diet plan, is a good place to start.'; }
+    else if (bmi < 25) { t = 'Healthy range'; c = '#5FD38D'; a = 'Any program fits you. Pick the goal you care about most and we will plan around it.'; }
+    else if (bmi < 30) { t = 'Overweight'; c = '#FFB020'; a = 'Our Weight Loss program mixes cardio and strength training with a simple diet plan.'; }
+    else { t = 'Obese range'; c = '#FF6B6B'; a = 'Start with a Personal Training plan so a coach can build your routine step by step.'; }
+    num.textContent = bmi.toFixed(1);
+    lab.textContent = t; lab.style.color = c; adv.textContent = a;
+    mark.style.left = Math.max(0, Math.min(100, (bmi - 15) / 25 * 100)) + '%';
+  }
+  h.addEventListener('input', calc);
+  w.addEventListener('input', calc);
+  calc();
+})();
+
+// WhatsApp link in Contact
+document.getElementById('wa-link').href = 'https://wa.me/' + WHATSAPP_NUMBER;
+
+// Join form: opens WhatsApp with the details filled in
+document.getElementById('join-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = document.getElementById('join-name').value.trim();
+  var phone = document.getElementById('join-phone').value.trim();
+  var goal = document.getElementById('join-goal').value;
+  var msg = 'Hi, I want to join Iron Plus Gym.\nName: ' + name + '\nNumber: ' + phone + '\nGoal: ' + goal;
+  window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  document.getElementById('done-title').textContent = 'You are in, ' + name;
+  document.getElementById('done-text').textContent = 'We will call you on ' + phone + ' to book your free trial for ' + goal + '.';
+  document.getElementById('join-form').hidden = true;
+  document.getElementById('join-done').hidden = false;
+});
+</script>
+</body>
+</html>
