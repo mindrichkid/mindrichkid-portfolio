@@ -6,8 +6,6 @@
 // and used as the destination of the contact form.
 export const CONTACT_EMAIL = 'ansan13114192118@gmail.com'
 
-export const YOUTUBE_URL = 'https://youtube.com/@mindrichkid'
-
 export const NAV = [
   { label: 'Home', href: '#home', id: 'home' },
   { label: 'About', href: '#about', id: 'about' },

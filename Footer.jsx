@@ -1,4 +1,4 @@
-import { NAV, YOUTUBE_URL } from './data.js'
+import { NAV } from './data.js'
 
 export default function Footer() {
   return (
@@ -16,11 +16,6 @@ export default function Footer() {
               </a>
             </li>
           ))}
-          <li>
-            <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-accent">
-              YouTube
-            </a>
-          </li>
         </ul>
         <p>© {new Date().getFullYear()} Mindrichkid. All rights reserved.</p>
       </div>

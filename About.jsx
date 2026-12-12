@@ -4,7 +4,7 @@ import { Heart, MessageSquareQuote, Sparkles } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import Button from './Button.jsx'
 import portrait from './portrait.webp'
-import { CONTENT_CATEGORIES, YOUTUBE_URL } from './data.js'
+import { CONTENT_CATEGORIES } from './data.js'
 
 const pillars = [
   { icon: Heart, title: 'Design', text: 'Clean, modern layouts that feel professional.' },
@@ -112,12 +112,6 @@ export default function About() {
                 </li>
               ))}
             </ul>
-          </Reveal>
-
-          <Reveal delay={0.25} className="mt-10">
-            <Button href={YOUTUBE_URL} external>
-              Visit My YouTube Channel
-            </Button>
           </Reveal>
         </div>
       </div>

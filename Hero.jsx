@@ -2,8 +2,7 @@ import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import Button from './Button.jsx'
 import portrait from './portrait.webp'
-import { CONTENT_CATEGORIES, HERO_STATS, YOUTUBE_URL } from './data.js'
-import { Play } from 'lucide-react'
+import { CONTENT_CATEGORIES, HERO_STATS } from './data.js'
 
 const container = {
   hidden: {},
@@ -94,9 +93,6 @@ export default function Hero() {
             <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
               <Button href="#work" variant="light">
                 Explore My Work
-              </Button>
-              <Button href={YOUTUBE_URL} variant="ghost" external icon={Play}>
-                Visit My YouTube
               </Button>
             </motion.div>
           </motion.div>

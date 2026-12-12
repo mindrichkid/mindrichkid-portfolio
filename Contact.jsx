@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Mail, Play, Send } from 'lucide-react'
+import { Mail, Send } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import Button from './Button.jsx'
-import { CONTACT_EMAIL, YOUTUBE_URL } from './data.js'
+import { CONTACT_EMAIL } from './data.js'
 
 const field =
   'w-full rounded-2xl border border-white/10 bg-black/40 px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 transition focus:border-accent/60 focus:bg-black/60 focus:outline-none'
@@ -36,16 +36,13 @@ export default function Contact() {
             <div>
               <p className="mb-3 text-sm font-semibold tracking-wide text-accent">Contact</p>
               <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                Let&apos;s Create Something Powerful.
+                Let&apos;s Build Something Powerful.
               </h2>
               <p className="mt-6 max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
-                Have a project in mind? Let&apos;s turn your ideas into engaging visual stories.
+                Need a website or app for your business? Let&apos;s build it together.
               </p>
 
               <div className="mt-9 flex flex-col items-start gap-5">
-                <Button href={YOUTUBE_URL} external icon={Play}>
-                  Mindrichkid on YouTube
-                </Button>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="group inline-flex items-center gap-3 text-[15px] font-medium text-white/80 transition hover:text-accent"
