@@ -4,7 +4,7 @@
 
 // Replace with your real email address. Shown in the Contact section
 // and used as the destination of the contact form.
-export const CONTACT_EMAIL = 'youremail@example.com'
+export const CONTACT_EMAIL = 'ansan13114192118@gmail.com'
 
 export const YOUTUBE_URL = 'https://youtube.com/@mindrichkid'
 

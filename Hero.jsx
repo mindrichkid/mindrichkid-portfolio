@@ -73,7 +73,7 @@ export default function Hero() {
               variants={item}
               className="mt-7 text-[11px] font-semibold tracking-[0.28em] text-white/85 sm:text-xs"
             >
-              VIDEO EDITOR &amp; CONTENT CREATOR
+              WEB DEVELOPER &amp; APP DEVELOPER
             </motion.p>
 
             <motion.h1
@@ -87,8 +87,8 @@ export default function Hero() {
               variants={item}
               className="mt-6 max-w-md text-base leading-relaxed text-white/80 sm:text-lg"
             >
-              I create cinematic motivational and emotional videos that turn stories into powerful
-              visual experiences.
+              I build fast, modern websites and mobile apps that help gyms, clinics and local
+              businesses get more customers online.
             </motion.p>
 
             <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
@@ -120,7 +120,7 @@ export default function Hero() {
                 >
                   <img
                     src={portrait}
-                    alt="Mindrichkid, video editor and content creator"
+                    alt="Mindrichkid, web developer and app developer"
                     width={506}
                     height={772}
                     fetchPriority="high"

@@ -7,9 +7,9 @@ import portrait from './portrait.webp'
 import { CONTENT_CATEGORIES, YOUTUBE_URL } from './data.js'
 
 const pillars = [
-  { icon: Heart, title: 'Emotion', text: 'Every cut should make you feel something.' },
-  { icon: MessageSquareQuote, title: 'Message', text: 'A clear idea carried by every frame.' },
-  { icon: Sparkles, title: 'Impression', text: 'A video that stays with you after it ends.' },
+  { icon: Heart, title: 'Design', text: 'Clean, modern layouts that feel professional.' },
+  { icon: MessageSquareQuote, title: 'Clarity', text: 'A clear message on every screen, in your own language.' },
+  { icon: Sparkles, title: 'Speed', text: 'Fast on a phone, easy for customers to use.' },
 ]
 
 export default function About() {
@@ -57,7 +57,7 @@ export default function About() {
               MINDRICHKID
             </div>
             <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm font-medium text-white/85 backdrop-blur-md">
-              Video Editor &amp; Content Creator
+              Web Developer &amp; App Developer
             </div>
           </div>
         </Reveal>
@@ -65,23 +65,23 @@ export default function About() {
         {/* Copy */}
         <div className="lg:col-span-7">
           <Reveal>
-            <p className="mb-3 text-sm font-semibold tracking-wide text-accent">Behind the Edits</p>
+            <p className="mb-3 text-sm font-semibold tracking-wide text-accent">Behind the Code</p>
             <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
               Beyond Just
               <br />
-              Editing.
+              Code.
             </h2>
           </Reveal>
 
           <Reveal delay={0.1} className="mt-7 max-w-xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
             <p>
-              I&apos;m <span className="font-semibold text-white">Mindrichkid</span>, a video editor and
-              content creator passionate about motivation, discipline, emotional storytelling, and
-              success-driven content.
+              I&apos;m <span className="font-semibold text-white">Mindrichkid</span>, a web and app
+              developer who builds websites for gyms, clinics, coaching institutes and local
+              businesses across Bihar and Jharkhand.
             </p>
             <p>
-              I believe every video should communicate an emotion, deliver a message, and leave an
-              impression.
+              I believe every website should look professional, load fast on a phone, and turn
+              visitors into customers.
             </p>
           </Reveal>
 
