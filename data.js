@@ -26,6 +26,14 @@ export const WEBSITES = [
       'A complete responsive gym website with programs, trainers, pricing plans, a BMI calculator and a WhatsApp join form.',
     features: ['Fully Responsive', 'Pricing Plans', 'BMI Calculator', 'WhatsApp Booking'],
   },
+  {
+    file: 'dental-pro.html',
+    title: 'SmileCare Dental Clinic',
+    type: 'Dental Clinic Website',
+    description:
+      'A clean, trustworthy dental clinic website with treatments, doctor profile, hygiene standards, patient reviews, Google Maps directions and a WhatsApp appointment form.',
+    features: ['Fully Responsive', 'Treatments & Doctor', 'WhatsApp Appointments', 'Google Maps Directions'],
+  },
 ]
 
 export const HERO_STATS = [
