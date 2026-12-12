@@ -3,17 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Iron Plus Gym</title>
 <meta name="description" content="Iron Plus Gym: weight loss, muscle gain, yoga, cardio, CrossFit and personal training. Join now or book a free trial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
-<!--
-  EDIT THESE BEFORE PUBLISHING:
-  1. Everything in [SQUARE BRACKETS] (prices, names, address, phone, years).
-  2. Photos: replace each <div class="ph">...</div> with <img src="photo.jpg" alt="..."> (upload the photos to the same repo).
-  3. WhatsApp number: search for WHATSAPP_NUMBER in the script at the bottom.
--->
+<!-- Demo website with sample content. Replace names, prices, photos and the WhatsApp number (search WHATSAPP_NUMBER) for a real client. -->
 <style>
 :root{--bg:#0E0D0C;--bg2:#131110;--surface:#171513;--line:#2A2622;--text:#F4F0EB;--soft:#CFC8C0;--muted:#A8A099;--body:#B9B1A8;--accent:#FF5A1F;--display:'Barlow Condensed','Arial Narrow',sans-serif}
 *{box-sizing:border-box}
@@ -40,7 +36,9 @@ p{margin:0}
 .btn-line{border-color:var(--text);color:var(--text);font-weight:600}
 .btn-dark{background:#0E0D0C;color:var(--text);font-weight:600}
 .btn-lg{min-height:52px;padding:0 32px;font-size:17px}
-.ph{display:flex;align-items:flex-end;padding:14px;font-size:12px;color:var(--muted);background:linear-gradient(150deg,#2A1A12 0%,#151210 80%);border:1px solid var(--line);border-radius:16px;width:100%}
+.ph{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;font-size:12px;color:var(--muted);background:linear-gradient(150deg,#2A1A12 0%,#151210 80%);border:1px solid var(--line);border-radius:16px;width:100%}
+.ph.cut{background:radial-gradient(62% 70% at 50% 62%,rgba(255,90,31,.5),rgba(255,90,31,0) 72%),linear-gradient(150deg,#2A1A12 0%,#151210 80%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
 
 /* nav */
@@ -60,8 +58,9 @@ p{margin:0}
 .facts{display:flex;flex-wrap:wrap;gap:12px 36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .facts b{color:var(--text);font-weight:600}
 .hero-img{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid #3A2A20;background:radial-gradient(420px 380px at 60% 35%,#7A2D10 0%,#1A1310 65%)}
-.hero-img svg{position:absolute;left:50%;top:44%;width:78%;transform:translate(-50%,-50%)}
-.hero-img .cap{position:absolute;left:16px;right:16px;bottom:16px;font-size:13px;color:var(--body);background:rgba(14,13,12,.72);padding:10px 14px;border-radius:10px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,13,12,.75) 100%)}
+.hero-img .cap{z-index:1;position:absolute;left:16px;right:16px;bottom:16px;font-size:13px;color:var(--body);background:rgba(14,13,12,.72);padding:10px 14px;border-radius:10px}
 
 /* about */
 .fac{padding:32px}
@@ -93,10 +92,15 @@ p{margin:0}
 .plan .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
 /* gallery */
-.gal{display:flex;flex-wrap:wrap;gap:16px}
-.gal .ph{flex:1 1 260px;aspect-ratio:4/3}
-.gal .vid{flex:2 1 420px;aspect-ratio:16/10;position:relative;align-items:center;justify-content:center;background:radial-gradient(500px 300px at 50% 50%,#4A200E 0%,#151210 75%)}
-.gal .vid .cap{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--body)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gal .ph{aspect-ratio:4/3}
+.gal .vid{grid-column:1/-1;aspect-ratio:9/16;max-height:620px;width:100%;max-width:360px;justify-self:center;align-items:center;justify-content:center;padding:0;background:#0E0D0C}
+.gal .vid img.bg{filter:blur(22px) brightness(.55);transform:scale(1.25)}
+.gal .vid video{position:relative;display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+.gal .cta{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:22px;aspect-ratio:4/3;border-radius:16px;background:var(--accent);color:#0E0D0C;text-decoration:none}
+.gal .cta b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3vw,36px);line-height:.95}
+.gal .cta span{font-weight:600;font-size:14px}
+@media (min-width:900px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}.gal .vid{grid-column:1;grid-row:span 2;aspect-ratio:auto;max-height:none;max-width:none}}
 
 /* bmi */
 .bmi{padding:32px;display:flex;flex-direction:column;gap:24px}
@@ -174,22 +178,15 @@ Iron Plus
 <a class="btn btn-line btn-lg" href="#join">Free Trial</a>
 </div>
 <div class="facts">
-<div>Open since <b>[YEAR]</b></div>
-<div><b>[NUMBER]</b> certified trainers</div>
-<div><b>[NUMBER]</b> sq ft training floor</div>
+<div>Open since <b>2018</b></div>
+<div><b>8</b> certified trainers</div>
+<div><b>6,000</b> sq ft training floor</div>
 </div>
 </div>
 <div style="flex:1 1 340px;min-width:0">
 <div class="hero-img">
-<svg viewBox="0 0 300 300" aria-hidden="true">
-<circle cx="150" cy="150" r="140" fill="#17130F" stroke="#4A3A30" stroke-width="3"/>
-<circle cx="150" cy="150" r="118" fill="none" stroke="#2E241D" stroke-width="2"/>
-<circle cx="150" cy="150" r="52" fill="#0E0D0C" stroke="#4A3A30" stroke-width="3"/>
-<circle cx="150" cy="150" r="18" fill="#2A211B"/>
-<text x="150" y="86" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="40" fill="#FF5A1F">20</text>
-<text x="150" y="232" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="30" letter-spacing="4" fill="#8A7B70">KG</text>
-</svg>
-<div class="cap">[Hero photo or video: a member mid-lift on your gym floor]</div>
+<img src="gym-4.webp" alt="Member training on the Iron Plus Gym strength floor" width="736" height="981" fetchpriority="high">
+<div class="cap">Strength floor &middot; open from 5:30 AM</div>
 </div>
 </div>
 </div>
@@ -201,8 +198,8 @@ Iron Plus
 <div class="col" style="flex:1 1 420px;gap:20px">
 <div class="eyebrow">About Us</div>
 <h2>A gym built around real training</h2>
-<p style="color:var(--body);max-width:520px">Iron Plus opened in [YEAR] with one goal: a clean, well-equipped place where beginners feel welcome and regulars can push hard. Our coaches walk the floor, fix your form and keep your plan on track.</p>
-<p style="color:var(--body);max-width:520px">What sets us apart: [ONE THING ONLY YOUR GYM CAN SAY, for example small batches, women-only hours, 24-hour access].</p>
+<p style="color:var(--body);max-width:520px">Iron Plus opened in 2018 with one goal: a clean, well-equipped place where beginners feel welcome and regulars can push hard. Our coaches walk the floor, fix your form and keep your plan on track.</p>
+<p style="color:var(--body);max-width:520px">What sets us apart: small training batches, a women-only morning hour and trainers who track your progress every week.</p>
 </div>
 <div class="card fac" style="flex:1 1 380px;align-self:flex-start">
 <div class="t">Equipment &amp; facilities</div>
@@ -223,12 +220,12 @@ Iron Plus
 <h2>Pick the goal. We build the plan.</h2>
 </div>
 <div class="row">
-<div class="card prog"><div class="ph">[Photo: circuit training]</div><div class="tx"><h3>Weight Loss</h3><p>Calorie-burning circuits, strength work and a simple eating plan, tracked every week.</p></div></div>
-<div class="card prog"><div class="ph">[Photo: barbell training]</div><div class="tx"><h3>Muscle Gain</h3><p>Progressive strength training with free weights, built around protein and proper recovery.</p></div></div>
-<div class="card prog"><div class="ph">[Photo: yoga class]</div><div class="tx"><h3>Yoga</h3><p>Mobility, balance and breathing classes that help you recover and move better.</p></div></div>
-<div class="card prog"><div class="ph">[Photo: cardio zone]</div><div class="tx"><h3>Cardio</h3><p>Treadmills, cycles and rowers, with guided interval sessions to build your endurance.</p></div></div>
-<div class="card prog"><div class="ph">[Photo: CrossFit group workout]</div><div class="tx"><h3>CrossFit</h3><p>Coached group workouts that mix lifting, gymnastics and conditioning. Scaled to your level.</p></div></div>
-<div class="card prog"><div class="ph">[Photo: trainer coaching a member]</div><div class="tx"><h3>Personal Training</h3><p>One-on-one sessions with a plan built around your goal, your body and your schedule.</p></div></div>
+<div class="card prog"><div class="ph cut"><img src="gym-2.webp" alt="Weight loss training" loading="lazy" style="object-position:50% 55%"></div><div class="tx"><h3>Weight Loss</h3><p>Calorie-burning circuits, strength work and a simple eating plan, tracked every week.</p></div></div>
+<div class="card prog"><div class="ph cut"><img src="gym-3.webp" alt="Muscle gain training" loading="lazy" style="object-position:50% 60%"></div><div class="tx"><h3>Muscle Gain</h3><p>Progressive strength training with free weights, built around protein and proper recovery.</p></div></div>
+<div class="card prog"><div class="ph"><img src="gym-5.webp" alt="Yoga and mobility" loading="lazy" style="object-position:50% 35%"></div><div class="tx"><h3>Yoga</h3><p>Mobility, balance and breathing classes that help you recover and move better.</p></div></div>
+<div class="card prog"><div class="ph cut"><img src="gym-1.webp" alt="Cardio and conditioning" loading="lazy" style="object-position:50% 55%"></div><div class="tx"><h3>Cardio</h3><p>Treadmills, cycles and rowers, with guided interval sessions to build your endurance.</p></div></div>
+<div class="card prog"><div class="ph cut"><img src="gym-4.webp" alt="CrossFit style training" loading="lazy" style="object-position:50% 40%"></div><div class="tx"><h3>CrossFit</h3><p>Coached group workouts that mix lifting, gymnastics and conditioning. Scaled to your level.</p></div></div>
+<div class="card prog"><div class="ph cut"><img src="gym-2.webp" alt="Personal training" loading="lazy" style="object-position:50% 25%"></div><div class="tx"><h3>Personal Training</h3><p>One-on-one sessions with a plan built around your goal, your body and your schedule.</p></div></div>
 </div>
 </div>
 </div>
@@ -241,10 +238,10 @@ Iron Plus
 <h2>Coaches who stay on the floor</h2>
 </div>
 <div class="row">
-<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in strength and muscle gain</div></div></div>
-<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in weight loss and cardio</div></div></div>
-<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in CrossFit and conditioning</div></div></div>
-<div class="tr"><div class="ph">[Trainer photo]</div><div><div class="nm">[Trainer name]</div><div class="xp">[X] years experience</div><div class="sp">Specialist in yoga and mobility</div></div></div>
+<div class="tr"><div class="ph cut"><img src="gym-3.webp" alt="Rahul Kumar, trainer at Iron Plus Gym" loading="lazy" style="object-position:50% 25%"></div><div><div class="nm">Rahul Kumar</div><div class="xp">8 years experience</div><div class="sp">Specialist in strength and muscle gain</div></div></div>
+<div class="tr"><div class="ph"><img src="gym-5.webp" alt="Priya Singh, trainer at Iron Plus Gym" loading="lazy" style="object-position:50% 30%"></div><div><div class="nm">Priya Singh</div><div class="xp">6 years experience</div><div class="sp">Specialist in weight loss and cardio</div></div></div>
+<div class="tr"><div class="ph cut"><img src="gym-2.webp" alt="Amit Verma, trainer at Iron Plus Gym" loading="lazy" style="object-position:50% 40%"></div><div><div class="nm">Amit Verma</div><div class="xp">7 years experience</div><div class="sp">Specialist in CrossFit and conditioning</div></div></div>
+<div class="tr"><div class="ph cut"><img src="gym-1.webp" alt="Vikram Rai, trainer at Iron Plus Gym" loading="lazy" style="object-position:50% 45%"></div><div><div class="nm">Vikram Rai</div><div class="xp">5 years experience</div><div class="sp">Specialist in yoga and mobility</div></div></div>
 </div>
 </div>
 </div>
@@ -258,10 +255,10 @@ Iron Plus
 <p style="color:var(--body)">No joining fee. No hidden charges. Every plan includes the full gym floor, the cardio zone and the changing rooms.</p>
 </div>
 <div class="row plans">
-<div class="card plan"><div class="pn">Monthly</div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / month</span></div><div class="ds">Pay month to month. Cancel any time.</div><a class="btn btn-line" href="#join">Join Now</a></div>
-<div class="card plan"><div class="pn">3 Months</div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / 3 months</span></div><div class="ds">A full quarter to build the habit and see first results.</div><a class="btn btn-line" href="#join">Join Now</a></div>
-<div class="card plan hot"><div class="top"><div class="pn">6 Months</div><div class="tag">Most popular</div></div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / 6 months</span></div><div class="ds">Long enough for a real transformation.</div><a class="btn btn-dark" href="#join">Join Now</a></div>
-<div class="card plan"><div class="pn">Yearly</div><div><span class="pr">&#8377;[PRICE]</span><span class="per"> / year</span></div><div class="ds">Lowest cost per month. Train all year round.</div><a class="btn btn-line" href="#join">Join Now</a></div>
+<div class="card plan"><div class="pn">Monthly</div><div><span class="pr">&#8377;999</span><span class="per"> / month</span></div><div class="ds">Pay month to month. Cancel any time.</div><a class="btn btn-line" href="#join">Join Now</a></div>
+<div class="card plan"><div class="pn">3 Months</div><div><span class="pr">&#8377;2,499</span><span class="per"> / 3 months</span></div><div class="ds">A full quarter to build the habit and see first results.</div><a class="btn btn-line" href="#join">Join Now</a></div>
+<div class="card plan hot"><div class="top"><div class="pn">6 Months</div><div class="tag">Most popular</div></div><div><span class="pr">&#8377;4,499</span><span class="per"> / 6 months</span></div><div class="ds">Long enough for a real transformation.</div><a class="btn btn-dark" href="#join">Join Now</a></div>
+<div class="card plan"><div class="pn">Yearly</div><div><span class="pr">&#8377;7,999</span><span class="per"> / year</span></div><div class="ds">Lowest cost per month. Train all year round.</div><a class="btn btn-line" href="#join">Join Now</a></div>
 </div>
 </div>
 </div>
@@ -275,14 +272,16 @@ Iron Plus
 </div>
 <div class="gal">
 <div class="ph vid">
-<svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Video placeholder"><circle cx="36" cy="36" r="34" fill="#FF5A1F"/><path d="M29 22 L52 36 L29 50 Z" fill="#0E0D0C"/></svg>
-<div class="cap">[Video: a 30-second walk through the gym]</div>
+<img class="bg" src="gym-video-poster.webp" alt="" aria-hidden="true" loading="lazy">
+<video controls playsinline preload="metadata" poster="gym-video-poster.webp" aria-label="Iron Plus Gym training video"><source src="gym-video.mp4" type="video/mp4"></video>
 </div>
-<div class="ph">[Photo: free weights area]</div>
-<div class="ph">[Photo: members training]</div>
-<div class="ph">[Photo: cardio zone]</div>
-<div class="ph">[Photo: group class in session]</div>
-<div class="ph">[Photo: yoga studio]</div>
+<div class="ph cut"><img src="gym-4.webp" alt="Free weights area" loading="lazy" style="object-position:50% 12%"></div>
+<div class="ph cut"><img src="gym-3.webp" alt="Members training" loading="lazy" style="object-position:50% 38%"></div>
+<div class="ph cut"><img src="gym-2.webp" alt="Cardio zone" loading="lazy" style="object-position:50% 30%"></div>
+<div class="ph cut"><img src="gym-1.webp" alt="Group class in session" loading="lazy" style="object-position:50% 42%"></div>
+<div class="ph"><img src="gym-5.webp" alt="Yoga studio" loading="lazy" style="object-position:50% 35%"></div>
+<a class="cta" href="#join"><b>Book your free trial</b><span>Walk in, train once, then decide &rarr;</span></a>
+</div>
 </div>
 </div>
 </div>
@@ -323,9 +322,9 @@ Iron Plus
 <h2>Real members. Real results.</h2>
 </div>
 <div class="row">
-<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">Lost [X] kg in [Y] months</div><p style="color:var(--soft)">[Member review goes here, in their own words.]</p><div class="by">[Member name], [Plan] member</div></div>
-<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">Gained [X] kg muscle in [Y] months</div><p style="color:var(--soft)">[Member review goes here, in their own words.]</p><div class="by">[Member name], [Plan] member</div></div>
-<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">[Result headline]</div><p style="color:var(--soft)">[Member review goes here, in their own words.]</p><div class="by">[Member name], [Plan] member</div></div>
+<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">Lost 12 kg in 5 months</div><p style="color:var(--soft)">The trainers fixed my form in the first week and the plan was easy to follow. I finally enjoy coming to the gym.</p><div class="by">Rohit S., 6 Months member</div></div>
+<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">Gained 6 kg muscle in 8 months</div><p style="color:var(--soft)">Clean equipment, no crowd at my timing and a proper plan every month. My strength numbers keep going up.</p><div class="by">Ankit R., Yearly member</div></div>
+<div class="card rev"><div class="ba"><div class="ph">Before</div><div class="ph">After</div></div><div class="rs">Stronger and more confident</div><p style="color:var(--soft)">Started as a complete beginner. The coaches never rushed me and I now train five days a week.</p><div class="by">Sneha K., 3 Months member</div></div>
 </div>
 </div>
 </div>
@@ -337,23 +336,23 @@ Iron Plus
 <div class="eyebrow">Visit Us</div>
 <h2>Come train with us</h2>
 <div class="col" style="gap:20px">
-<div><div class="lbl">Address</div><div>[Street, area, city, PIN code]</div></div>
+<div><div class="lbl">Address</div><div>Boring Road, Patna, Bihar 800001</div></div>
 <div>
 <div class="lbl" style="padding-bottom:6px">Timings</div>
-<div class="hrs"><span>Monday to Saturday</span><span style="white-space:nowrap">[OPEN] &ndash; [CLOSE]</span></div>
-<div class="hrs last"><span>Sunday</span><span style="white-space:nowrap">[OPEN] &ndash; [CLOSE]</span></div>
+<div class="hrs"><span>Monday to Saturday</span><span style="white-space:nowrap">5:30 AM &ndash; 10:30 PM</span></div>
+<div class="hrs last"><span>Sunday</span><span style="white-space:nowrap">6:00 AM &ndash; 12:00 PM</span></div>
 </div>
-<div><div class="lbl">Phone</div><div>[+91 00000 00000]</div></div>
+<div><div class="lbl">Phone</div><div>+91 12345 67890</div></div>
 </div>
 <div class="row" style="gap:12px">
-<a class="btn btn-fill" id="wa-link" href="https://wa.me/91XXXXXXXXXX">Chat on WhatsApp</a>
-<a class="btn btn-line" href="https://maps.google.com">Open in Google Maps</a>
+<a class="btn btn-fill" id="wa-link" href="#join">Chat on WhatsApp</a>
+<a class="btn btn-line" href="https://maps.google.com/?q=Boring+Road+Patna" target="_blank" rel="noopener">Open in Google Maps</a>
 </div>
 </div>
 <div style="flex:1 1 380px">
 <div class="map">
 <svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 2C11 2 2 11 2 22c0 15 20 32 20 32s20-17 20-32C42 11 33 2 22 2z" fill="#FF5A1F"/><circle cx="22" cy="22" r="8" fill="#0E0D0C"/></svg>
-<div>[Google Map location of your gym]</div>
+<div>Boring Road, Patna</div>
 </div>
 </div>
 </div>
@@ -386,14 +385,15 @@ Iron Plus
 
 <footer class="sec">
 <div class="in">
-<div>&copy; [YEAR] Iron Plus Gym. All rights reserved.</div>
+<div>&copy; 2026 Iron Plus Gym. Demo website with sample content.</div>
 <div><a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
 </div>
 </footer>
 
 <script>
 // ---- Set your WhatsApp number here: country code + number, no + or spaces. Example: "919876543210"
-var WHATSAPP_NUMBER = "91XXXXXXXXXX";
+var WHATSAPP_NUMBER = "91XXXXXXXXXX"; // demo: replace with the real number
+var DEMO = /X/.test(WHATSAPP_NUMBER);
 
 // BMI calculator
 (function () {
@@ -425,7 +425,7 @@ var WHATSAPP_NUMBER = "91XXXXXXXXXX";
 })();
 
 // WhatsApp link in Contact
-document.getElementById('wa-link').href = 'https://wa.me/' + WHATSAPP_NUMBER;
+document.getElementById('wa-link').href = DEMO ? '#join' : 'https://wa.me/' + WHATSAPP_NUMBER;
 
 // Join form: opens WhatsApp with the details filled in
 document.getElementById('join-form').addEventListener('submit', function (e) {
@@ -434,7 +434,7 @@ document.getElementById('join-form').addEventListener('submit', function (e) {
   var phone = document.getElementById('join-phone').value.trim();
   var goal = document.getElementById('join-goal').value;
   var msg = 'Hi, I want to join Iron Plus Gym.\nName: ' + name + '\nNumber: ' + phone + '\nGoal: ' + goal;
-  window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  if (!DEMO) window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
   document.getElementById('done-title').textContent = 'You are in, ' + name;
   document.getElementById('done-text').textContent = 'We will call you on ' + phone + ' to book your free trial for ' + goal + '.';
   document.getElementById('join-form').hidden = true;
