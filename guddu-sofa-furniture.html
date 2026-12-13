@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guddu Sofa Furniture | Sofa Sets & Beds in Jamshedpur</title>
+<meta name="description" content="Guddu Sofa Furniture, Albela Garden, Dangardih, Jamshedpur. L-shape sofa sets, 3+1+1 sets, sofa-cum-beds and beds. Enquire on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: wine hero with giant lowercase wordmark -> cream category tiles -> product grid -> wine marquee banner -> visit */
+:root{
+  --wine:#4a0f1c; --wine-2:#5e1626; --wine-3:#74202f;
+  --cream:#f6ebe4; --cream-2:#efdfd5; --ink:#2a0c12; --rose:#e9a9a0; --gold:#e8c27a; --white:#fff;
+  --display:'Bricolage Grotesque','Arial Black','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--wine);color:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) }
+.wrap{padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1;letter-spacing:-.02em;font-weight:800}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(74,15,28,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(246,235,228,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.03em}
+.logo span{color:var(--rose)}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem}
+.nav ul a{opacity:.8}.nav ul a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;font-size:.95rem;transition:transform .15s,background .15s}
+.pill:active{transform:scale(.97)}
+.pill-cream{background:var(--cream);color:var(--wine)}
+.pill-cream:hover{background:var(--white)}
+.pill-wine{background:var(--wine);color:var(--cream)}
+.pill-ghost{border:1.5px solid rgba(246,235,228,.4)}
+.pill-sm{padding:9px 16px;font-size:.85rem}
+@media(max-width:760px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding-block:36px 56px;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.word{font-family:var(--display);font-weight:800;text-transform:lowercase;letter-spacing:-.06em;line-height:.8;font-size:clamp(5.2rem,27vw,17rem);color:var(--cream);margin:6px 0 0 -.04em;padding-bottom:.16em;overflow-wrap:normal}
+.sub{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,4.2vw,2.4rem);letter-spacing:-.02em;color:var(--rose);margin-top:0}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:28px}
+.hero-img{position:relative;border-radius:28px;overflow:hidden;min-height:380px;background:var(--wine-2)}
+.hero-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero-img .cap{position:absolute;left:16px;bottom:16px;background:var(--cream);color:var(--wine);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.85rem}
+.hero-side{display:grid;gap:16px;grid-template-rows:auto 1fr}
+.hero-copy{background:var(--wine-2);border-radius:28px;padding:26px}
+.hero-copy p{font-size:1.05rem;opacity:.9;margin-bottom:20px}
+.hero-copy .row{display:flex;gap:10px;flex-wrap:wrap}
+.mini-stack{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:var(--wine-2)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:var(--cream);color:var(--wine);font-size:.68rem;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 10px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-img{min-height:300px;aspect-ratio:4/3}}
+
+/* marquee */
+.marq{background:var(--cream);color:var(--wine);overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid var(--cream-2)}
+.marq-in{display:inline-flex;gap:44px;animation:mv 28s linear infinite;padding-left:44px;font-family:var(--display);font-weight:800;font-size:1.25rem}
+.marq-in span::after{content:"✦";margin-left:44px;color:var(--wine-3)}
+@keyframes mv{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq-in{animation:none}html{scroll-behavior:auto}}
+
+/* cream sections */
+.cream{background:var(--cream);color:var(--ink)}
+.sec{padding-block:72px}
+.sec h2{font-size:clamp(2.2rem,7vw,4.4rem);text-transform:lowercase;color:var(--wine);max-width:14ch}
+.sec .lead{max-width:52ch;margin-top:16px;font-size:1.05rem;color:#5b3a40}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.cat{background:var(--white);border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.cat .ph{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--cream-2)}
+.cat .ph img{width:100%;height:100%;object-fit:cover}
+.cat .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 6px}
+.cat h3{font-size:1.5rem;color:var(--wine);text-transform:lowercase}
+.cat small{display:block;color:#7a5a60;font-size:.85rem;font-weight:500;margin-top:4px;font-family:var(--body);letter-spacing:0}
+@media(max-width:760px){.cats{grid-template-columns:1fr}}
+
+/* products */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tab{border:1.5px solid var(--wine);color:var(--wine);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem}
+.tab[aria-pressed="true"]{background:var(--wine);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--white);border-radius:28px;padding:12px;display:flex;flex-direction:column;min-width:0}
+.card .ph{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--cream-2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .badge{background:var(--wine);color:var(--cream)}
+.card .body{padding:14px 8px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .kind{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#8a6a70;font-weight:700}
+.card h3{font-size:1.25rem;color:var(--wine);letter-spacing:-.01em;line-height:1.15}
+.card p{font-size:.9rem;color:#6a4a50}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
+.price{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--wine)}
+.price small{display:block;font-family:var(--body);font-size:.7rem;font-weight:500;color:#8a6a70;letter-spacing:.02em}
+.note{margin-top:22px;font-size:.85rem;color:#7a5a60}
+
+/* banner */
+.banner{background:var(--wine);padding-block:64px}
+.ban{background:var(--wine-3);border-radius:36px;padding:clamp(28px,6vw,64px);display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;overflow:hidden}
+.ban h2{font-size:clamp(2.4rem,8vw,5.4rem);text-transform:lowercase;color:var(--cream)}
+.ban h2 em{font-style:normal;color:var(--rose)}
+.ban p{margin:18px 0 24px;opacity:.9;max-width:44ch}
+.ban .stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ban .stack div{border-radius:22px;overflow:hidden;aspect-ratio:1}
+.ban .stack img{width:100%;height:100%;object-fit:cover}
+.ban .stack div:nth-child(2){transform:translateY(18px)}
+@media(max-width:760px){.ban{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-top:28px;-webkit-overflow-scrolling:touch}
+.gal img{flex:0 0 auto;width:min(78vw,340px);aspect-ratio:4/3;object-fit:cover;border-radius:24px;scroll-snap-align:start}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.box{background:var(--white);border-radius:28px;padding:26px;min-width:0}
+.box h3{font-size:1.4rem;color:var(--wine);margin-bottom:14px;text-transform:lowercase}
+.box p{color:#5b3a40;margin-bottom:6px}
+.box .addr{font-size:1.1rem;color:var(--ink);font-weight:500;margin-bottom:16px}
+.box .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+form{display:grid;gap:10px}
+label{font-size:.8rem;font-weight:700;color:var(--wine);letter-spacing:.04em}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:1.5px solid #e3cfc6;background:var(--cream);color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+textarea{resize:vertical;min-height:84px}
+.pill-wine:hover{background:var(--wine-3)}
+@media(max-width:760px){.visit{grid-template-columns:1fr}}
+
+footer{background:var(--wine);padding-block:44px 110px}
+.foot-word{font-family:var(--display);font-weight:800;text-transform:lowercase;letter-spacing:-.06em;line-height:.85;font-size:clamp(3.6rem,19vw,11rem);color:var(--wine-3)}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;font-size:.88rem;opacity:.75}
+
+/* floating bar + toast */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(74,15,28,.95);backdrop-filter:blur(8px);display:none;gap:10px;border-top:1px solid rgba(246,235,228,.15)}
+.bar .pill{flex:1}
+@media(max-width:760px){.bar{display:flex}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--cream);color:var(--wine);padding:12px 18px;border-radius:16px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:80;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Guddu Sofa Furniture">guddu<span>.</span>sofa</a>
+    <ul>
+      <li><a href="#shop">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="#" class="pill pill-cream pill-sm" data-wa="Hello Guddu Sofa Furniture, mujhe sofa/bed ke baare mein jaankari chahiye.">WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="tag">Albela Garden · Dangardih · Jamshedpur</span>
+      <span class="tag">Sofa · Beds · Furniture</span>
+    </div>
+    <h1 class="word">guddu</h1>
+    <p class="sub">sofa furniture</p>
+
+    <div class="hero-grid">
+      <div class="hero-img">
+        <img src="site-guddu-teal-curve.webp" alt="Teal velvet corner sofa with matching table and puffs" fetchpriority="high">
+        <span class="cap">Teal Curve Corner Sofa</span>
+      </div>
+      <div class="hero-side">
+        <div class="hero-copy">
+          <p>Ghar ke liye sofa set, bed aur sofa-cum-bed. Showroom aaiye, apni pasand ka colour aur fabric chuniye.</p>
+          <div class="row">
+            <a href="#products" class="pill pill-cream">See collection</a>
+            <a href="#" class="pill pill-ghost" data-wa="Hello, mujhe sofa set ka price jaanna hai.">Ask price</a>
+          </div>
+        </div>
+        <div class="mini-stack">
+          <div class="mini"><img src="site-guddu-purple-l.webp" alt="Purple and white L-shape sofa" loading="lazy"><span class="badge">NEW</span></div>
+          <div class="mini"><img src="site-guddu-green-l.webp" alt="Green L-shape sofa with puffs" loading="lazy"><span class="badge">NEW</span></div>
+          <div class="mini"><img src="site-guddu-bed-wine.webp" alt="Wine coloured sofa-cum-bed" loading="lazy"><span class="badge">NEW</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+
+<section class="cream sec" id="shop">
+  <div class="wrap">
+    <h2>find your seat.</h2>
+    <p class="lead">Teen tarah ka furniture, ek hi jagah. Category chuniye aur WhatsApp par photo aur price poochhiye.</p>
+    <div class="cats">
+      <article class="cat">
+        <div class="ph"><img src="site-guddu-lime-l.webp" alt="Lime and black L-shape sofa set" loading="lazy"></div>
+        <div class="meta"><h3>sofa sets<small>L-shape, U-shape, 3+1+1</small></h3><a href="#products" class="pill pill-wine pill-sm" data-filter="sofa">Shop</a></div>
+      </article>
+      <article class="cat">
+        <div class="ph"><img src="site-guddu-bed-marble.webp" alt="Marble finish bed with teal headboard" loading="lazy"></div>
+        <div class="meta"><h3>beds<small>Double beds with designer headboards</small></h3><a href="#products" class="pill pill-wine pill-sm" data-filter="bed">Shop</a></div>
+      </article>
+      <article class="cat">
+        <div class="ph"><img src="site-guddu-bed-blue.webp" alt="Blue sofa-cum-bed with cushions" loading="lazy"></div>
+        <div class="meta"><h3>sofa-cum-bed<small>Din mein sofa, raat mein bed</small></h3><a href="#products" class="pill pill-wine pill-sm" data-filter="scb">Shop</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cream sec" id="products" style="padding-top:0">
+  <div class="wrap">
+    <h2>new arrivals.</h2>
+    <div class="tabs" role="group" aria-label="Filter products">
+      <button class="tab" data-f="all" aria-pressed="true">All</button>
+      <button class="tab" data-f="sofa" aria-pressed="false">Sofa sets</button>
+      <button class="tab" data-f="scb" aria-pressed="false">Sofa-cum-bed</button>
+      <button class="tab" data-f="bed" aria-pressed="false">Beds</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Prices "starting from" hain. Fabric, size aur colour ke hisaab se final price badal sakta hai. Sahi price ke liye WhatsApp karein.</p>
+  </div>
+</section>
+
+<section class="banner">
+  <div class="wrap">
+    <div class="ban">
+      <div>
+        <span class="tag">Colour &amp; fabric</span>
+        <h2 style="margin-top:12px">your sofa,<br><em>your colour.</em></h2>
+        <p>Teal, wine, blue, green ya purple. Apni pasand ka colour aur size batayiye, hum bata denge kya ho sakta hai.</p>
+        <a href="#" class="pill pill-cream" data-wa="Hello, mujhe apni pasand ke colour aur size mein sofa chahiye.">Tell us your choice</a>
+      </div>
+      <div class="stack">
+        <div><img src="site-guddu-bed-wine.webp" alt="Wine sofa-cum-bed" loading="lazy"></div>
+        <div><img src="site-guddu-set-purple.webp" alt="Purple and teal sofa set" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cream sec" id="gallery">
+  <div class="wrap">
+    <h2>from the showroom.</h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="cream sec" id="visit" style="padding-top:0">
+  <div class="wrap">
+    <h2>come say hello.</h2>
+    <div class="visit">
+      <div class="box">
+        <h3>visit us</h3>
+        <p class="addr">Guddu Sofa Furniture<br>Albela Garden, 209, Dangardih,<br>Kapali, Jamshedpur, Jharkhand</p>
+        <p>Near EVA Pharma, Dangardih Road</p>
+        <div class="actions">
+          <a class="pill pill-wine" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=22.82492684,86.1948775">Open in Google Maps</a>
+          <a href="#" class="pill pill-ghost" style="color:var(--wine);border-color:var(--wine)" data-wa="Hello, mujhe showroom ka rasta chahiye.">Ask on WhatsApp</a>
+        </div>
+      </div>
+      <div class="box">
+        <h3>send an enquiry</h3>
+        <form id="form">
+          <div><label for="n">NAME</label><input id="n" required autocomplete="name" placeholder="Aapka naam"></div>
+          <div><label for="w">WHAT DO YOU NEED?</label>
+            <select id="w"><option>Sofa set</option><option>Bed</option><option>Sofa-cum-bed</option><option>Kuch aur</option></select></div>
+          <div><label for="m">MESSAGE</label><textarea id="m" placeholder="Colour, size ya budget batayiye"></textarea></div>
+          <button class="pill pill-wine" type="submit">Send on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-word">guddu</div>
+    <div class="foot-row">
+      <span>© <span id="yr"></span> Guddu Sofa Furniture, Jamshedpur</span>
+      <span id="demonote">Demo website with sample prices.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a href="#" class="pill pill-cream" data-wa="Hello Guddu Sofa Furniture, mujhe jaankari chahiye.">WhatsApp</a>
+  <a class="pill pill-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=22.82492684,86.1948775">Directions</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== EDIT THESE (owner details) ===== */
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";   // e.g. "919876543210"
+const SHOP = "Guddu Sofa Furniture";
+/* Sample "starting from" prices. Owner must confirm before going live. */
+const PRODUCTS = [
+  {img:"site-guddu-teal-curve.webp",  t:"Teal Curve Corner Sofa", k:"sofa", kind:"Sofa set", d:"Velvet corner sofa with table and puffs.", p:38999, isNew:true},
+  {img:"site-guddu-blue-l.webp",      t:"Royal Blue U-Shape Set", k:"sofa", kind:"Sofa set", d:"Big U-shape set with tufted table and two puffs.", p:42999, isNew:true},
+  {img:"site-guddu-green-l.webp",     t:"Emerald L-Shape Set",    k:"sofa", kind:"Sofa set", d:"Green L-shape with cream puffs and centre table.", p:34999},
+  {img:"site-guddu-purple-l.webp",    t:"Purple & White L-Shape", k:"sofa", kind:"Sofa set", d:"Two-tone L-shape with table and two puffs.", p:32999, isNew:true},
+  {img:"site-guddu-lime-l.webp",      t:"Lime & Black L-Shape",   k:"sofa", kind:"Sofa set", d:"Bold lime fabric with black base and table.", p:29999},
+  {img:"site-guddu-brown-l.webp",     t:"Brown Patchwork L-Shape",k:"sofa", kind:"Sofa set", d:"Warm brown and cream L-shape with table.", p:31999},
+  {img:"site-guddu-teal-glass.webp",  t:"Teal & White L-Shape",   k:"sofa", kind:"Sofa set", d:"L-shape with glass-top centre table.", p:27999},
+  {img:"site-guddu-bluegrey.webp",    t:"Blue & Grey Corner Set", k:"sofa", kind:"Sofa set", d:"Corner sofa with glass-top table.", p:36999},
+  {img:"site-guddu-teal-grey.webp",   t:"Teal & Grey Sectional",  k:"sofa", kind:"Sofa set", d:"Sectional with table and puffs.", p:33999},
+  {img:"site-guddu-set-purple.webp",  t:"Purple-Teal 3+1+1 Set",  k:"sofa", kind:"Sofa set", d:"Three-seater plus two single chairs.", p:32999},
+  {img:"site-guddu-set-blue.webp",    t:"Blue 3+1+1 Set",         k:"sofa", kind:"Sofa set", d:"Classic three-seater with two armchairs.", p:28999},
+  {img:"site-guddu-set-beige.webp",   t:"Beige 3+1+1 Set",        k:"sofa", kind:"Sofa set", d:"Beige set with brown piping and table.", p:26999},
+  {img:"site-guddu-black-3.webp",     t:"Black 3-Seater Sofa",    k:"sofa", kind:"Sofa", d:"Black sofa with button-tufted back.", p:14999},
+  {img:"site-guddu-bed-blue.webp",    t:"Blue Sofa-cum-Bed",      k:"scb",  kind:"Sofa-cum-bed", d:"L-shape sofa that opens into a bed, with storage.", p:34999, isNew:true},
+  {img:"site-guddu-bed-wine.webp",    t:"Wine Sofa-cum-Bed",      k:"scb",  kind:"Sofa-cum-bed", d:"Wine velvet sofa with pull-out bed.", p:36999},
+  {img:"site-guddu-bed-marble.webp",  t:"Marble Finish Bed",      k:"bed",  kind:"Bed", d:"Marble-look panels with teal headboard.", p:26999, isNew:true},
+  {img:"site-guddu-bed-led.webp",     t:"LED Headboard Bed",      k:"bed",  kind:"Bed", d:"Padded headboard with LED lighting.", p:28999},
+  {img:"site-guddu-bed-storage.webp", t:"Padded Storage Bed",     k:"bed",  kind:"Bed", d:"White padded headboard with storage drawers.", p:24999},
+  {img:"site-guddu-bed-white.webp",   t:"White Padded Bed",       k:"bed",  kind:"Bed", d:"Quilted white headboard, clean modern look.", p:19999},
+  {img:"site-guddu-bed-wood.webp",    t:"Wooden Tufted Bed",      k:"bed",  kind:"Bed", d:"Wood finish with button-tufted headboard.", p:21999},
+  {img:"site-guddu-bed-bw.webp",      t:"Black & White Bed",      k:"bed",  kind:"Bed", d:"Two-tone double bed with LED headboard.", p:22999}
+];
+const GALLERY = ["teal-curve","bluegrey","lime-l","bed-marble","set-purple","teal-glass","bed-wine","brown-l","bed-led","green-l"];
+/* ====================================== */
+
+const DEMO = /X/.test(WHATSAPP_NUMBER);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const inr = n => "₹" + n.toLocaleString("en-IN");
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)}
+function wa(msg){
+  if(DEMO){toast("Demo site: yahan shop ka WhatsApp number lagega");location.hash="#visit";return}
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-wa]");
+  if(a){e.preventDefault();wa(a.dataset.wa)}
+  const f=e.target.closest("[data-filter]");
+  if(f){setFilter(f.dataset.filter)}
+});
+
+const grid=$("#grid");
+function render(f){
+  grid.innerHTML=PRODUCTS.filter(p=>f==="all"||p.k===f).map((p,i)=>`
+   <article class="card">
+     <div class="ph"><img src="${p.img}" alt="${p.t}" loading="lazy">${p.isNew?'<span class="badge">NEW</span>':''}</div>
+     <div class="body">
+       <span class="kind">${p.kind}</span>
+       <h3>${p.t}</h3>
+       <p>${p.d}</p>
+       <div class="foot">
+         <div class="price"><small>Starting from</small>${inr(p.p)}</div>
+         <button class="pill pill-wine pill-sm" data-wa="Hello ${SHOP}, mujhe '${p.t}' ke baare mein jaankari chahiye (price ${inr(p.p)} se).">Enquire</button>
+       </div>
+     </div>
+   </article>`).join("");
+}
+function setFilter(f){
+  $$(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===f)));
+  render(f);
+}
+$$(".tab").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.f)));
+render("all");
+
+$("#gal").innerHTML=GALLERY.map(s=>`<img src="site-guddu-${s}.webp" alt="Sofa and furniture at Guddu Sofa Furniture showroom" loading="lazy">`).join("");
+const words=["new sofa sets","designer beds","sofa-cum-beds","l-shape & u-shape","3+1+1 sets","visit albela garden"];
+const mq=words.map(w=>`<span>${w}</span>`).join("");
+$("#marq").innerHTML=mq+mq;
+$("#yr").textContent=new Date().getFullYear();
+if(!DEMO)$("#demonote").textContent="Dangardih, Jamshedpur";
+
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("#n").value.trim(),w=$("#w").value,m=$("#m").value.trim();
+  wa(`Hello ${SHOP}, mera naam ${n} hai. Mujhe ${w} chahiye. ${m}`);
+});
+</script>
+</body>
+</html>
