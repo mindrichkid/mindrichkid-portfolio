@@ -34,6 +34,14 @@ export const WEBSITES = [
       'A clean, trustworthy dental clinic website with treatments, doctor profile, hygiene standards, patient reviews, Google Maps directions and a WhatsApp appointment form.',
     features: ['Fully Responsive', 'Treatments & Doctor', 'WhatsApp Appointments', 'Google Maps Directions'],
   },
+  {
+    file: 'guddu-sofa-furniture.html',
+    title: 'Guddu Sofa Furniture',
+    type: 'Furniture Showroom Website',
+    description:
+      'A bold furniture showroom website with category tiles, a filterable product catalogue, price enquiries on WhatsApp, a photo gallery and Google Maps directions.',
+    features: ['Fully Responsive', 'Product Catalogue', 'WhatsApp Enquiry', 'Google Maps Directions'],
+  },
 ]
 
 export const HERO_STATS = [
