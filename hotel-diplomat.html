@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hotel Diplomat | Hotel, Restaurant & Party Hall, Fatehpur</title>
+<meta name="description" content="Sample website design for Hotel Diplomat, Jawalganj, Fatehpur. Rooms, restaurant, party hall. Open 24 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: dark editorial restaurant page. Round dish plates on black, gold accent, alternating menu rows, 24h hotel info bar */
+:root{
+  --bg:#0c0b09; --bg2:#14120e; --bg3:#1c1913; --line:rgba(214,178,106,.22);
+  --gold:#d6b26a; --gold2:#f0d79b; --cream:#f3ead9; --mute:#a89e8a; --red:#a3262a;
+  --serif:'Cormorant Garamond','Palatino Linotype',Georgia,serif;
+  --sans:'DM Sans','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.01em}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);color:var(--gold2);padding:12px 26px;border-radius:2px;font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.btn.solid{background:var(--gold);color:var(--bg);font-weight:700}
+.btn.solid:hover{background:var(--gold2)}
+.sec{padding-block:96px}
+
+/* sample strip */
+.sample{background:var(--gold);color:#1a1408;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.06em;padding:7px 12px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(12,11,9,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--gold2);letter-spacing:.01em;white-space:nowrap}
+.logo small{font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;color:var(--mute);display:block;margin-top:-4px;text-transform:uppercase;font-weight:500}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem;color:var(--mute)}
+.nav ul a:hover{color:var(--gold2)}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:520px){.logo{font-size:1.35rem}.logo small{display:none}.nav .btn{padding:8px 14px;font-size:.7rem;letter-spacing:.08em}}
+.nav .btn{padding:9px 18px;font-size:.76rem}
+
+/* hero */
+.hero{position:relative;padding-block:56px 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:760px;max-height:760px;background:radial-gradient(circle,rgba(214,178,106,.16),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;position:relative}
+.hero h1{font-size:clamp(3.4rem,10vw,7.4rem);margin:16px 0 22px}
+.hero h1 em{font-style:italic;color:var(--gold2);font-weight:500}
+.hero p.lead{color:var(--mute);max-width:46ch;font-size:1.05rem;margin-bottom:30px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.plate{position:relative;width:min(100%,520px);margin-inline:auto;aspect-ratio:1}
+.plate .ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--line)}
+.plate .ring.r2{inset:-34px;border-style:dashed;opacity:.55;animation:spin 60s linear infinite}
+.plate img.main{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 6px rgba(214,178,106,.35)}
+.plate .chip{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.chip.c1{left:-6%;bottom:6%}.chip.c2{right:-4%;top:8%}
+.badge24{position:absolute;right:2%;bottom:-2%;background:var(--bg);border:1px solid var(--gold);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-family:var(--serif);color:var(--gold2);line-height:1}
+.badge24 b{font-size:2rem;display:block}.badge24 span{font-family:var(--sans);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.plate{width:min(88%,420px);margin-top:12px}}
+
+/* band photo */
+.band{position:relative;height:clamp(260px,46vw,480px);background:#000 url("site-hd-building.webp") center 40%/cover fixed;display:flex;align-items:flex-end}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,9,.92),rgba(12,11,9,.2) 60%,rgba(12,11,9,.5))}
+.band .wrap{position:relative;z-index:1;padding-bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.band h2{font-size:clamp(2rem,6vw,4rem);max-width:15ch}
+.band span{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@media(hover:none){.band{background-attachment:scroll}}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.story h2{font-size:clamp(2.4rem,6vw,4.2rem);margin:12px 0 20px}
+.story p{color:var(--mute);margin-bottom:14px;max-width:52ch}
+.frame{border-radius:4px;overflow:hidden;border:1px solid var(--line);padding:10px;background:var(--bg2)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border:1px solid var(--line);border-radius:4px}
+.info div{padding:24px;border-right:1px solid var(--line)}
+.info div:last-child{border-right:0}
+.info h3{font-size:1.2rem;color:var(--gold2);margin-bottom:6px;font-family:var(--sans);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem}
+.info p{color:var(--cream);font-size:.95rem}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:28px}.info{grid-template-columns:1fr}.info div{border-right:0;border-bottom:1px solid var(--line)}.info div:last-child{border-bottom:0}}
+
+/* menu rows */
+.rows{display:grid;gap:70px;margin-top:56px}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.mrow:nth-child(even) .pl{order:2}
+.mrow .pl{width:min(100%,400px);aspect-ratio:1;margin-inline:auto;position:relative}
+.mrow .pl img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 5px rgba(214,178,106,.3)}
+.mrow .pl::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid var(--line)}
+.mrow h3{font-size:clamp(2rem,5vw,3.2rem);margin:10px 0 14px}
+.mrow p{color:var(--mute);margin-bottom:22px;max-width:44ch}
+@media(max-width:860px){.mrow{grid-template-columns:1fr;gap:24px}.mrow:nth-child(even) .pl{order:0}.rows{gap:56px}}
+
+/* popular dishes grid */
+.bg2{background:var(--bg2);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 30px}
+.tab{border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-size:.84rem;color:var(--mute)}
+.tab[aria-pressed="true"]{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dish{background:var(--bg3);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.dish .ph{aspect-ratio:1;overflow:hidden;position:relative}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish:hover .ph img{transform:scale(1.06)}
+.dish .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,9,.55),transparent 45%)}
+.dish .b{padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.dish h3{font-size:1.3rem;line-height:1.1}
+.dish small{display:block;color:var(--mute);font-size:.78rem;margin-top:4px;font-family:var(--sans)}
+.dish .go{flex:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px}
+.dish .go:hover{background:var(--gold);color:var(--bg)}
+.note{margin-top:20px;font-size:.84rem;color:var(--mute)}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.svc article{border:1px solid var(--line);border-radius:4px;padding:28px 22px;background:var(--bg2)}
+.svc svg{width:38px;height:38px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.svc h3{font-size:1.5rem;margin-bottom:8px}
+.svc p{color:var(--mute);font-size:.92rem}
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}}
+
+/* stay + events */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.pic{position:relative;border-radius:4px;overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,9,.92) 8%,rgba(12,11,9,.1) 65%)}
+.pic .t{position:absolute;left:0;right:0;bottom:0;padding:26px;z-index:1}
+.pic h3{font-size:2.2rem;margin:8px 0 8px}
+.pic p{color:var(--cream);opacity:.85;font-size:.95rem;max-width:40ch;margin-bottom:16px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.pic{min-height:380px}}
+
+/* reviews */
+.rate{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:26px 0 34px}
+.rate .big{font-family:var(--serif);font-size:5rem;line-height:.8;color:var(--gold2)}
+.stars{--p:78%;font-size:1.6rem;letter-spacing:4px;background:linear-gradient(90deg,var(--gold) var(--p),#3a3426 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-family:Arial,sans-serif}
+.rate small{display:block;color:var(--mute);font-size:.85rem}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.themes div{border:1px solid var(--line);border-radius:4px;padding:20px;background:var(--bg3)}
+.themes b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--gold2);margin-bottom:6px;font-weight:600}
+.themes span{color:var(--mute);font-size:.88rem}
+@media(max-width:860px){.themes{grid-template-columns:repeat(2,1fr)}}
+.guest{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:12px}
+.guest figure{flex:0 0 auto;width:min(70vw,260px);scroll-snap-align:start}
+.guest img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.guest figcaption{font-size:.8rem;color:var(--mute);margin-top:8px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.book h2{font-size:clamp(2.4rem,6vw,4.4rem);margin:12px 0 16px}
+.book p{color:var(--mute);max-width:42ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg2);border:1px solid var(--line);padding:26px;border-radius:4px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;color:var(--cream);background:var(--bg);border:1px solid var(--line);padding:12px 14px;border-radius:2px;min-width:0}
+input[type=date],input[type=time]{color-scheme:dark}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+textarea{resize:vertical;min-height:70px}
+@media(max-width:860px){.book{grid-template-columns:1fr;gap:28px}}
+@media(max-width:480px){form{grid-template-columns:1fr;padding:18px}}
+
+/* footer */
+footer{background:#080706;border-top:1px solid var(--line);padding-block:56px 110px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h4{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500}
+footer p,footer li{color:var(--mute);font-size:.92rem;list-style:none;margin-bottom:6px}
+footer .logo{display:block;margin-bottom:12px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:.78rem;color:var(--mute)}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:8px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(12,11,9,.96);border-top:1px solid var(--line)}
+.bar .btn{flex:1;padding:12px 8px;font-size:.74rem}
+@media(max-width:760px){.bar{display:flex}}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:var(--gold);color:#1a1408;font-weight:700;font-size:.85rem;padding:11px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:.25s;z-index:90;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* reveal: visible by default, only animated when JS is on */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.plate .ring.r2{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sample">SAMPLE DESIGN by MINDRICHKID · not the official website of Hotel Diplomat</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Hotel Diplomat<small>Restaurant · Rooms · Party Hall</small></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#book">Contact</a></li>
+    </ul>
+    <a href="#book" class="btn">Reservation</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow">Jawalganj · Fatehpur · Open 24 hours</span>
+      <h1>Welcome to <em>Hotel Diplomat</em></h1>
+      <p class="lead">Swaadisht khana, saaf-suthre kamre aur parivar ya party ke liye khula hall. Bus stand ke bilkul paas, din ho ya raat.</p>
+      <div class="row">
+        <a href="#book" class="btn solid">Book a table</a>
+        <a href="#menu" class="btn">View menu</a>
+      </div>
+    </div>
+    <div class="plate rv">
+      <span class="ring"></span><span class="ring r2"></span>
+      <img class="main" src="site-hd-food-paneer.webp" alt="Paneer butter masala with cream swirl" fetchpriority="high">
+      <img class="chip c1" src="site-hd-food-tandoori.webp" alt="Tandoori chicken platter" loading="lazy">
+      <img class="chip c2" src="site-hd-food-veg-biryani.webp" alt="Veg biryani" loading="lazy">
+      <div class="badge24"><div><b>24/7</b><span>Open</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" role="img" aria-label="Hotel Diplomat building">
+  <div class="wrap"><h2>Stay. Dine. Celebrate.</h2><span>State Highway 13, Near Roadways Bus Stand</span></div>
+</div>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="story">
+      <div class="rv">
+        <span class="eyebrow">Discover</span>
+        <h2>Our hotel story</h2>
+        <p>Hotel Diplomat Fatehpur ke Jawalganj mein, roadways bus stand aur State Highway 13 ke paas hai. Safar ke beech aaram karna ho ya parivar ke saath khana, yahan sab ek jagah milta hai.</p>
+        <p>Restaurant mein taaza khana banta hai, starters khaas pasand kiye jaate hain. Upar kamre hain aur party ya birthday ke liye alag jagah.</p>
+        <a href="#book" class="btn" style="margin-top:12px">Reserve your table</a>
+      </div>
+      <div class="frame rv"><img src="site-hd-restaurant.webp" alt="Hotel Diplomat restaurant dining hall" loading="lazy"></div>
+    </div>
+    <div class="info rv">
+      <div><h3>Locate us</h3><p>State Highway 13, near Roadways Bus Stand, Jawalganj, Fatehpur, Uttar Pradesh 212601</p></div>
+      <div><h3>Open hours</h3><p>Monday to Sunday<br>Open 24 hours</p></div>
+      <div><h3>Reservation</h3><p>081278 70582<br>WhatsApp available</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg2" id="menu">
+  <div class="wrap">
+    <span class="eyebrow">Discover</span>
+    <h2 style="font-size:clamp(2.6rem,7vw,5rem);margin-top:10px">Our menu</h2>
+    <div class="rows">
+      <div class="mrow">
+        <div class="pl rv"><img src="site-hd-food-lollipop.webp" alt="Chicken lollipop starter" loading="lazy"></div>
+        <div class="rv"><span class="eyebrow">Starters</span><h3>Fantastic starters</h3><p>Tandoori, lollipop, tikka aur crispy snacks. Hamare starters sabse zyada pasand kiye jaate hain.</p><a href="#dishes" class="btn" data-pick="Starters">View menu</a></div>
+      </div>
+      <div class="mrow">
+        <div class="pl rv"><img src="site-hd-food-dal-makhani.webp" alt="Dal makhani in a white bowl" loading="lazy"></div>
+        <div class="rv"><span class="eyebrow">Main course</span><h3>Rich curries &amp; breads</h3><p>Paneer, dal makhani, mushroom masala aur garam naan. Ghar jaisa swaad, restaurant jaisi presentation.</p><a href="#dishes" class="btn" data-pick="Main course">View menu</a></div>
+      </div>
+      <div class="mrow">
+        <div class="pl rv"><img src="site-hd-food-schezwan-rice.webp" alt="Schezwan fried rice" loading="lazy"></div>
+        <div class="rv"><span class="eyebrow">Rice &amp; noodles</span><h3>Biryani, rice &amp; noodles</h3><p>Veg biryani, fried rice aur hakka noodles. Bhookh ke hisaab se half ya full plate.</p><a href="#dishes" class="btn" data-pick="Rice & Noodles">View menu</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dishes">
+  <div class="wrap">
+    <span class="eyebrow">Discover</span>
+    <h2 style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">Our popular dishes</h2>
+    <div class="tabs" role="group" aria-label="Filter dishes">
+      <button class="tab" data-f="All" aria-pressed="true">All</button>
+      <button class="tab" data-f="Starters" aria-pressed="false">Starters</button>
+      <button class="tab" data-f="Main course" aria-pressed="false">Main course</button>
+      <button class="tab" data-f="Rice & Noodles" aria-pressed="false">Rice &amp; Noodles</button>
+      <button class="tab" data-f="Snacks" aria-pressed="false">Snacks &amp; Pizza</button>
+    </div>
+    <div class="dishes" id="dishGrid"></div>
+    <p class="note">Menu aur rate ke liye WhatsApp karein. Sample page par prices nahi dikhaye gaye.</p>
+  </div>
+</section>
+
+<section class="sec bg2" id="services">
+  <div class="wrap">
+    <span class="eyebrow">What we offer</span>
+    <h2 style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">Our great services</h2>
+    <div class="svc">
+      <article class="rv"><svg viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 21v-3M21 21v-3M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg><h3>Comfortable rooms</h3><p>Saaf kamre, clean washroom aur kifayati rate par thehrne ki suvidha.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8M6 7h4M17 3c-2 2-3 5-3 8h3v10"/></svg><h3>Restaurant &amp; dining</h3><p>Taaza khana, popular starters aur parivar ke saath baithne ka mahaul.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><path d="M4 21l4-12 7 7-11 5zM14 4l.5 2M19 8l-2 .8M18 3l-1 1.5M12 9l1.5-1.5"/></svg><h3>Party &amp; events</h3><p>Birthday party aur chhote samaroh ke liye saja hua hall.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><h3>Easy location</h3><p>Roadways bus stand aur State Highway 13 ke paas, yatriyon ke liye aasan pahunch.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="duo">
+      <div class="pic rv"><img src="site-hd-corridor.webp" alt="Clean hotel corridor with marble floor" loading="lazy"><div class="t"><span class="eyebrow">Accommodation</span><h3>Rooms to rest</h3><p>Safar ke baad aaram ke liye saaf-suthre kamre, 24 ghante check-in ki suvidha ke liye poochhiye.</p><a href="#" class="btn" data-wa="Hello Hotel Diplomat, mujhe room ke baare mein jaankari chahiye.">Ask about rooms</a></div></div>
+      <div class="pic rv"><img src="site-hd-hall.webp" alt="Decorated party hall with balloons" loading="lazy"><div class="t"><span class="eyebrow">Upcoming events</span><h3>Party &amp; celebrations</h3><p>Birthday aur chhote function ke liye hall. Date aur guests batayiye, hum details bhej denge.</p><a href="#" class="btn" data-wa="Hello Hotel Diplomat, mujhe party hall ke baare mein jaankari chahiye.">Plan an event</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg2" id="reviews">
+  <div class="wrap">
+    <span class="eyebrow">Learn more about</span>
+    <h2 style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">What our visitors say</h2>
+    <div class="rate rv">
+      <div class="big">3.9</div>
+      <div><div class="stars" aria-label="3.9 out of 5">★★★★★</div><small>1.2K Google reviews</small></div>
+    </div>
+    <div class="themes rv">
+      <div><b>Good food</b><span>Guests ko khana taaza aur swaadisht lagta hai.</span></div>
+      <div><b>Starters</b><span>Starter menu sabse zyada tareef paata hai.</span></div>
+      <div><b>Fair rates</b><span>Kifayati rate, jeb par halka.</span></div>
+      <div><b>Family &amp; parties</b><span>Parivar aur party ke liye achha mahaul.</span></div>
+    </div>
+    <div class="guest" aria-label="Guest photos">
+      <figure><img src="site-hd-guest-thali.webp" alt="Curry with tandoori roti on a plate" loading="lazy"><figcaption>Dinner at the restaurant</figcaption></figure>
+      <figure><img src="site-hd-guest-table.webp" alt="Celebration table with cake and soup" loading="lazy"><figcaption>Birthday table</figcaption></figure>
+      <figure><img src="site-hd-guest-tea.webp" alt="Cup of hot tea" loading="lazy"><figcaption>Chai time</figcaption></figure>
+      <figure><img src="site-hd-fried-rice.webp" alt="Fried rice with chilli starter" loading="lazy"><figcaption>Fried rice &amp; chilli</figcaption></figure>
+      <figure><img src="site-hd-facade.webp" alt="Hotel Diplomat front facade" loading="lazy"><figcaption>Hotel Diplomat</figcaption></figure>
+    </div>
+    <p class="note">Rating aur review ka saar Google listing se hai. Asli customer reviews client ki approval ke baad yahan lagenge.</p>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap book">
+    <div class="rv">
+      <span class="eyebrow">Reservation</span>
+      <h2>Book your table</h2>
+      <p>Naam, guests aur time bhejiye. Aapka message seedha WhatsApp par hotel tak pahunchega. Room ya party hall ke liye bhi yahin likhiye.</p>
+    </div>
+    <form id="form" class="rv">
+      <div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
+      <div><label for="p">Phone</label><input id="p" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div><label for="g">Guests</label><input id="g" type="number" min="1" max="200" value="2"></div>
+      <div><label for="w">For</label><select id="w"><option>Table</option><option>Room</option><option>Party hall</option></select></div>
+      <div><label for="d">Date</label><input id="d" type="date"></div>
+      <div><label for="t">Time</label><input id="t" type="time" value="20:00"></div>
+      <div class="full"><label for="m">Message</label><textarea id="m" placeholder="Koi khaas request"></textarea></div>
+      <button type="submit" class="btn solid full">Book on WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a href="#top" class="logo">Hotel Diplomat</a><p>Hotel, restaurant aur party hall.<br>Open 24 hours, Monday to Sunday.</p></div>
+      <div><h4>Contact</h4><ul><li>081278 70582</li><li>WhatsApp available</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Diplomat+Jawalganj+Fatehpur+Uttar+Pradesh+212601" target="_blank" rel="noopener" style="color:var(--gold2)">Open in Google Maps</a></li></ul></div>
+      <div><h4>Address</h4><p>State Highway 13, Near Roadways Bus Stand, Jawalganj, Fatehpur, Uttar Pradesh 212601</p></div>
+    </div>
+    <p class="legal" id="legal">Sample design made by MINDRICHKID for demonstration. Not the official website of Hotel Diplomat.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a href="#" class="btn solid" data-call>Call</a>
+  <a href="#" class="btn" data-wa="Hello Hotel Diplomat, mujhe jaankari chahiye.">WhatsApp</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Diplomat+Jawalganj+Fatehpur+Uttar+Pradesh+212601">Directions</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+document.documentElement.classList.add("js");
+/* ===== OWNER SETTINGS ===== */
+const WHATSAPP_NUMBER = "918127870582";
+const PHONE = "+918127870582";
+const DEMO = true;  // sample mode: WhatsApp and call buttons do nothing. Set to false only after the owner approves the site.
+const HOTEL = "Hotel Diplomat";
+const DISHES = [
+ {i:"lollipop",t:"Chicken Lollipop",c:"Starters",d:"Crispy, foil-wrapped drumettes."},
+ {i:"tandoori",t:"Tandoori Chicken",c:"Starters",d:"Smoky, with mint chutney."},
+ {i:"corn-tikka",t:"Tikka Platter",c:"Starters",d:"Served with chutneys and salad."},
+ {i:"manchurian",t:"Manchurian",c:"Starters",d:"Spicy, tossed with peanuts."},
+ {i:"paneer",t:"Paneer Butter Masala",c:"Main course",d:"Creamy tomato gravy."},
+ {i:"dal-makhani",t:"Dal Makhani",c:"Main course",d:"Slow-cooked black lentils."},
+ {i:"mushroom",t:"Mushroom Masala",c:"Main course",d:"In a rich green gravy."},
+ {i:"garlic-naan",t:"Garlic Naan",c:"Main course",d:"Tandoor-baked with coriander."},
+ {i:"paratha",t:"Stuffed Paratha",c:"Main course",d:"Served hot in a basket."},
+ {i:"veg-biryani",t:"Veg Biryani",c:"Rice & Noodles",d:"With raita and chutney."},
+ {i:"schezwan-rice",t:"Schezwan Fried Rice",c:"Rice & Noodles",d:"Wok-tossed with paneer."},
+ {i:"orange-rice",t:"Masala Rice",c:"Rice & Noodles",d:"Spiced and fragrant."},
+ {i:"hakka-noodles",t:"Hakka Noodles",c:"Rice & Noodles",d:"Chicken and vegetables."},
+ {i:"veg-pizza",t:"Veg Pizza",c:"Snacks",d:"Loaded with corn and olives."},
+ {i:"pizza-mayo",t:"Uttapam Pizza",c:"Snacks",d:"With mayo and dips."},
+ {i:"sandwich",t:"Club Sandwich",c:"Snacks",d:"Fresh veggies, toasted bread."}
+];
+/* ========================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.x);toast.x=setTimeout(()=>t.classList.remove("on"),3200)}
+function wa(msg){
+  if(DEMO){toast("Sample site: yahan hotel ka WhatsApp chalu hoga");return}
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-wa]"); if(a){e.preventDefault();wa(a.dataset.wa)}
+  const c=e.target.closest("[data-call]"); if(c){e.preventDefault(); DEMO?toast("Sample site: yahan call button chalega"):location.href="tel:"+PHONE}
+  const p=e.target.closest("[data-pick]"); if(p){setF(p.dataset.pick)}
+});
+const grid=$("#dishGrid");
+function draw(f){
+  grid.innerHTML=DISHES.filter(x=>f==="All"||x.c===f).map(x=>`
+   <article class="dish"><div class="ph"><img src="site-hd-food-${x.i}.webp" alt="${x.t}" loading="lazy"></div>
+   <div class="b"><div><h3>${x.t}</h3><small>${x.d}</small></div>
+   <button class="go" data-wa="Hello ${HOTEL}, mujhe ${x.t} ke baare mein jaankari chahiye.">Order</button></div></article>`).join("");
+}
+function setF(f){$$(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===f)));draw(f)}
+$$(".tab").forEach(b=>b.addEventListener("click",()=>setF(b.dataset.f)));
+draw("All");
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+$$(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
+setTimeout(()=>$$(".rv").forEach(el=>el.classList.add("in")),3500);
+const d=new Date();d.setDate(d.getDate()+1);$("#d").value=d.toISOString().slice(0,10);
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  wa(`Hello ${HOTEL}, naam: ${$("#n").value.trim()}, phone: ${$("#p").value.trim()}. ${$("#w").value} chahiye, ${$("#g").value} guests, ${$("#d").value} ko ${$("#t").value} baje. ${$("#m").value.trim()}`);
+});
+if(!DEMO)$("#legal").textContent="© "+d.getFullYear()+" Hotel Diplomat, Fatehpur";
+</script>
+</body>
+</html>
