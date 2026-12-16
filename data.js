@@ -42,6 +42,14 @@ export const WEBSITES = [
       'A bold furniture showroom website with category tiles, a filterable product catalogue, price enquiries on WhatsApp, a photo gallery and Google Maps directions.',
     features: ['Fully Responsive', 'Product Catalogue', 'WhatsApp Enquiry', 'Google Maps Directions'],
   },
+  {
+    file: 'hotel-diplomat.html',
+    title: 'Hotel Diplomat',
+    type: 'Restaurant & Hotel Website',
+    description:
+      'A dark, premium restaurant and hotel website with a cloud-reveal scroll intro, rotating dish plates, an animated menu, rooms, party hall, rating highlights and a WhatsApp table booking form. Sample design.',
+    features: ['Scroll Animations', 'Animated Menu', 'Table & Room Booking', 'Fully Responsive'],
+  },
 ]
 
 export const HERO_STATS = [

@@ -182,9 +182,59 @@ footer .logo{display:block;margin-bottom:12px}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.plate .ring.r2{animation:none}html{scroll-behavior:auto}}
+
+/* ===== motion ===== */
+html,body{overflow-x:clip}
+main{overflow-x:clip}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:0 50%;transform:scaleX(0);z-index:100}
+/* split text: words rise from a mask */
+.js .sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.js .sp .w>span{display:inline-block;transform:translateY(115%);transition:transform 1s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--i)*80ms)}
+.js .sp.in .w>span{transform:none}
+/* hero plate: spin + float + steam */
+.plate img.main{transform:rotate(calc(var(--rot,0)*1deg));will-change:transform}
+.plate .chip{animation:fl 6s ease-in-out infinite alternate}
+.chip.c2{animation-duration:7.5s;animation-delay:-2s}
+@keyframes fl{from{transform:translateY(0) rotate(0)}to{transform:translateY(-16px) rotate(8deg)}}
+.steam{position:absolute;left:30%;top:6%;width:40%;height:34%;pointer-events:none;z-index:2}
+.steam i{position:absolute;bottom:0;width:22%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.34),transparent);filter:blur(10px);opacity:0;animation:st 4.2s ease-in infinite}
+.steam i:nth-child(1){left:6%}.steam i:nth-child(2){left:38%;animation-delay:1.4s}.steam i:nth-child(3){left:68%;animation-delay:2.8s}
+@keyframes st{0%{opacity:0;transform:translateY(30%) scale(.7)}30%{opacity:.9}100%{opacity:0;transform:translateY(-120%) scale(1.5)}}
+/* ticker */
+.ticker{background:var(--gold);color:#1a1408;overflow:hidden;white-space:nowrap;padding:13px 0;font-family:var(--serif);font-weight:700;font-size:1.35rem}
+.ticker .tk{display:inline-flex;animation:tk 30s linear infinite}
+.ticker span{padding:0 22px}.ticker span::after{content:"\2726";margin-left:44px;opacity:.6}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* cloud reveal scene */
+.cloudscene{position:relative;height:240vh;background:#000}
+.cs-stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.cs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.0));will-change:transform}
+.cs-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,9,.92),rgba(12,11,9,.15) 55%,rgba(12,11,9,.45))}
+.cs-text{position:absolute;left:0;right:0;bottom:0;padding-bottom:9vh;opacity:var(--to,1);transform:translateY(calc((1 - var(--to,1))*40px))}
+.cs-text h2{font-size:clamp(2.4rem,8vw,5.6rem);max-width:13ch;margin-top:10px}
+.cs-text p{color:var(--gold);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-top:14px}
+.cloud{display:none}
+.js .cloud{display:block;position:absolute;width:70vmax;height:44vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.98),rgba(240,240,244,.8) 55%,rgba(255,255,255,0) 74%);filter:blur(12px);will-change:transform,opacity;
+  transform:translate(calc(var(--dx,0)*var(--p,0)*1vw),calc(var(--dy,0)*var(--p,0)*1vh)) scale(calc(1 + var(--p,0)*.5));opacity:calc(1.15 - var(--p,0)*1.25)}
+.cloud.k1{left:-20%;top:-10%;--dx:-70;--dy:-20}.cloud.k2{left:25%;top:-18%;--dx:10;--dy:-60}.cloud.k3{right:-22%;top:-8%;--dx:70;--dy:-20}
+.cloud.k4{left:-25%;top:38%;--dx:-80;--dy:10}.cloud.k5{left:22%;top:34%;--dx:0;--dy:40}.cloud.k6{right:-26%;top:36%;--dx:80;--dy:10}
+.cloud.k7{left:10%;top:60%;--dx:-50;--dy:50}.cloud.k8{right:6%;top:62%;--dx:50;--dy:50}
+@media(max-width:760px){.cloudscene{height:200vh}}
+/* menu rows enter from the sides */
+.js .mrow .pl.rv{transform:translateX(-70px) scale(.85)}
+.js .mrow:nth-child(even) .pl.rv{transform:translateX(70px) scale(.85)}
+.js .mrow .pl.rv.in{transform:none}
+.mrow .pl img{transform:rotate(calc(var(--rot,0)*1deg));will-change:transform}
+.js .dish.rv{transition-delay:var(--d,0ms)}
+.js .svc article.rv:nth-child(2){transition-delay:.1s}.js .svc article.rv:nth-child(3){transition-delay:.2s}.js .svc article.rv:nth-child(4){transition-delay:.3s}
+.js .themes.rv div{opacity:0;transform:translateY(20px);transition:.7s}
+.js .themes.rv.in div{opacity:1;transform:none}
+.js .themes.rv.in div:nth-child(2){transition-delay:.12s}.js .themes.rv.in div:nth-child(3){transition-delay:.24s}.js .themes.rv.in div:nth-child(4){transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){.plate .chip,.steam i,.ticker .tk{animation:none}.js .cloud{display:none}.cloudscene{height:70vh}.js .sp .w>span{transform:none;transition:none}.plate img.main,.mrow .pl img{transform:none}}
 </style>
 </head>
 <body>
+<div class="progress" id="prog"></div>
 <div class="sample">SAMPLE DESIGN by MINDRICHKID · not the official website of Hotel Diplomat</div>
 
 <header>
@@ -206,7 +256,7 @@ footer .logo{display:block;margin-bottom:12px}
   <div class="wrap hero-grid">
     <div class="rv">
       <span class="eyebrow">Jawalganj · Fatehpur · Open 24 hours</span>
-      <h1>Welcome to <em>Hotel Diplomat</em></h1>
+      <h1 class="sp" id="h1">Welcome to <em>Hotel Diplomat</em></h1>
       <p class="lead">Swaadisht khana, saaf-suthre kamre aur parivar ya party ke liye khula hall. Bus stand ke bilkul paas, din ho ya raat.</p>
       <div class="row">
         <a href="#book" class="btn solid">Book a table</a>
@@ -215,6 +265,7 @@ footer .logo{display:block;margin-bottom:12px}
     </div>
     <div class="plate rv">
       <span class="ring"></span><span class="ring r2"></span>
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
       <img class="main" src="site-hd-food-paneer.webp" alt="Paneer butter masala with cream swirl" fetchpriority="high">
       <img class="chip c1" src="site-hd-food-tandoori.webp" alt="Tandoori chicken platter" loading="lazy">
       <img class="chip c2" src="site-hd-food-veg-biryani.webp" alt="Veg biryani" loading="lazy">
@@ -223,16 +274,23 @@ footer .logo{display:block;margin-bottom:12px}
   </div>
 </section>
 
-<div class="band" role="img" aria-label="Hotel Diplomat building">
-  <div class="wrap"><h2>Stay. Dine. Celebrate.</h2><span>State Highway 13, Near Roadways Bus Stand</span></div>
-</div>
+<div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section class="cloudscene" id="cs" aria-label="Hotel Diplomat building">
+  <div class="cs-stick">
+    <img class="cs-img" src="site-hd-building.webp" alt="Hotel Diplomat building" loading="lazy">
+    <div class="cs-shade"></div>
+    <i class="cloud k1"></i><i class="cloud k2"></i><i class="cloud k3"></i><i class="cloud k4"></i><i class="cloud k5"></i><i class="cloud k6"></i><i class="cloud k7"></i><i class="cloud k8"></i>
+    <div class="cs-text"><div class="wrap"><span class="eyebrow">Hotel Diplomat</span><h2>Stay. Dine. Celebrate.</h2><p>State Highway 13, Near Roadways Bus Stand</p></div></div>
+  </div>
+</section>
 
 <section class="sec" id="about">
   <div class="wrap">
     <div class="story">
       <div class="rv">
         <span class="eyebrow">Discover</span>
-        <h2>Our hotel story</h2>
+        <h2 class="sp">Our hotel story</h2>
         <p>Hotel Diplomat Fatehpur ke Jawalganj mein, roadways bus stand aur State Highway 13 ke paas hai. Safar ke beech aaram karna ho ya parivar ke saath khana, yahan sab ek jagah milta hai.</p>
         <p>Restaurant mein taaza khana banta hai, starters khaas pasand kiye jaate hain. Upar kamre hain aur party ya birthday ke liye alag jagah.</p>
         <a href="#book" class="btn" style="margin-top:12px">Reserve your table</a>
@@ -250,19 +308,19 @@ footer .logo{display:block;margin-bottom:12px}
 <section class="sec bg2" id="menu">
   <div class="wrap">
     <span class="eyebrow">Discover</span>
-    <h2 style="font-size:clamp(2.6rem,7vw,5rem);margin-top:10px">Our menu</h2>
+    <h2 class="sp" style="font-size:clamp(2.6rem,7vw,5rem);margin-top:10px">Our menu</h2>
     <div class="rows">
       <div class="mrow">
         <div class="pl rv"><img src="site-hd-food-lollipop.webp" alt="Chicken lollipop starter" loading="lazy"></div>
-        <div class="rv"><span class="eyebrow">Starters</span><h3>Fantastic starters</h3><p>Tandoori, lollipop, tikka aur crispy snacks. Hamare starters sabse zyada pasand kiye jaate hain.</p><a href="#dishes" class="btn" data-pick="Starters">View menu</a></div>
+        <div class="rv"><span class="eyebrow">Starters</span><h3 class="sp">Fantastic starters</h3><p>Tandoori, lollipop, tikka aur crispy snacks. Hamare starters sabse zyada pasand kiye jaate hain.</p><a href="#dishes" class="btn" data-pick="Starters">View menu</a></div>
       </div>
       <div class="mrow">
         <div class="pl rv"><img src="site-hd-food-dal-makhani.webp" alt="Dal makhani in a white bowl" loading="lazy"></div>
-        <div class="rv"><span class="eyebrow">Main course</span><h3>Rich curries &amp; breads</h3><p>Paneer, dal makhani, mushroom masala aur garam naan. Ghar jaisa swaad, restaurant jaisi presentation.</p><a href="#dishes" class="btn" data-pick="Main course">View menu</a></div>
+        <div class="rv"><span class="eyebrow">Main course</span><h3 class="sp">Rich curries &amp; breads</h3><p>Paneer, dal makhani, mushroom masala aur garam naan. Ghar jaisa swaad, restaurant jaisi presentation.</p><a href="#dishes" class="btn" data-pick="Main course">View menu</a></div>
       </div>
       <div class="mrow">
         <div class="pl rv"><img src="site-hd-food-schezwan-rice.webp" alt="Schezwan fried rice" loading="lazy"></div>
-        <div class="rv"><span class="eyebrow">Rice &amp; noodles</span><h3>Biryani, rice &amp; noodles</h3><p>Veg biryani, fried rice aur hakka noodles. Bhookh ke hisaab se half ya full plate.</p><a href="#dishes" class="btn" data-pick="Rice & Noodles">View menu</a></div>
+        <div class="rv"><span class="eyebrow">Rice &amp; noodles</span><h3 class="sp">Biryani, rice &amp; noodles</h3><p>Veg biryani, fried rice aur hakka noodles. Bhookh ke hisaab se half ya full plate.</p><a href="#dishes" class="btn" data-pick="Rice & Noodles">View menu</a></div>
       </div>
     </div>
   </div>
@@ -271,7 +329,7 @@ footer .logo{display:block;margin-bottom:12px}
 <section class="sec" id="dishes">
   <div class="wrap">
     <span class="eyebrow">Discover</span>
-    <h2 style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">Our popular dishes</h2>
+    <h2 class="sp" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">Our popular dishes</h2>
     <div class="tabs" role="group" aria-label="Filter dishes">
       <button class="tab" data-f="All" aria-pressed="true">All</button>
       <button class="tab" data-f="Starters" aria-pressed="false">Starters</button>
@@ -287,7 +345,7 @@ footer .logo{display:block;margin-bottom:12px}
 <section class="sec bg2" id="services">
   <div class="wrap">
     <span class="eyebrow">What we offer</span>
-    <h2 style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">Our great services</h2>
+    <h2 class="sp" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">Our great services</h2>
     <div class="svc">
       <article class="rv"><svg viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 21v-3M21 21v-3M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg><h3>Comfortable rooms</h3><p>Saaf kamre, clean washroom aur kifayati rate par thehrne ki suvidha.</p></article>
       <article class="rv"><svg viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8M6 7h4M17 3c-2 2-3 5-3 8h3v10"/></svg><h3>Restaurant &amp; dining</h3><p>Taaza khana, popular starters aur parivar ke saath baithne ka mahaul.</p></article>
@@ -309,10 +367,10 @@ footer .logo{display:block;margin-bottom:12px}
 <section class="sec bg2" id="reviews">
   <div class="wrap">
     <span class="eyebrow">Learn more about</span>
-    <h2 style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">What our visitors say</h2>
+    <h2 class="sp" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:10px">What our visitors say</h2>
     <div class="rate rv">
-      <div class="big">3.9</div>
-      <div><div class="stars" aria-label="3.9 out of 5">★★★★★</div><small>1.2K Google reviews</small></div>
+      <div class="big" id="big" data-to="3.9">3.9</div>
+      <div><div class="stars" id="stars" aria-label="3.9 out of 5">★★★★★</div><small>1.2K Google reviews</small></div>
     </div>
     <div class="themes rv">
       <div><b>Good food</b><span>Guests ko khana taaza aur swaadisht lagta hai.</span></div>
@@ -335,7 +393,7 @@ footer .logo{display:block;margin-bottom:12px}
   <div class="wrap book">
     <div class="rv">
       <span class="eyebrow">Reservation</span>
-      <h2>Book your table</h2>
+      <h2 class="sp">Book your table</h2>
       <p>Naam, guests aur time bhejiye. Aapka message seedha WhatsApp par hotel tak pahunchega. Room ya party hall ke liye bhi yahin likhiye.</p>
     </div>
     <form id="form" class="rv">
@@ -409,17 +467,73 @@ document.addEventListener("click",e=>{
 });
 const grid=$("#dishGrid");
 function draw(f){
-  grid.innerHTML=DISHES.filter(x=>f==="All"||x.c===f).map(x=>`
-   <article class="dish"><div class="ph"><img src="site-hd-food-${x.i}.webp" alt="${x.t}" loading="lazy"></div>
+  grid.innerHTML=DISHES.filter(x=>f==="All"||x.c===f).map((x,i)=>`
+   <article class="dish rv" style="--d:${(i%4)*90}ms"><div class="ph"><img src="site-hd-food-${x.i}.webp" alt="${x.t}" loading="lazy"></div>
    <div class="b"><div><h3>${x.t}</h3><small>${x.d}</small></div>
    <button class="go" data-wa="Hello ${HOTEL}, mujhe ${x.t} ke baare mein jaankari chahiye.">Order</button></div></article>`).join("");
+  if(typeof io!=="undefined")$$("#dishGrid .dish").forEach(el=>io?io.observe(el):el.classList.add("in"));
 }
 function setF(f){$$(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===f)));draw(f)}
 $$(".tab").forEach(b=>b.addEventListener("click",()=>setF(b.dataset.f)));
-draw("All");
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
 $$(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
-setTimeout(()=>$$(".rv").forEach(el=>el.classList.add("in")),3500);
+
+draw("All");
+
+/* ===== animations ===== */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* split headings into words */
+function split(el){
+  let i=0;
+  (function walk(node){
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part)return;
+          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(" "));return}
+          const w=document.createElement("span");w.className="w";
+          const s=document.createElement("span");s.textContent=part;s.style.setProperty("--i",i++);
+          w.appendChild(s);frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      }else if(n.nodeType===1)walk(n);
+    });
+  })(el);
+}
+$$(".sp").forEach(split);
+const spIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");spIO.unobserve(e.target)}}),{threshold:.3}):null;
+$$(".sp").forEach(el=>{if(el.id==="h1")setTimeout(()=>el.classList.add("in"),150);else spIO?spIO.observe(el):el.classList.add("in")});
+/* ticker */
+const tkItems=["Open 24 hours","Rooms","Restaurant","Party hall","Starters","Family dining","Fatehpur"];
+const tk=tkItems.map(t=>`<span>${t}</span>`).join("");$("#tk").innerHTML=tk+tk;
+/* rating count-up */
+const big=$("#big"),stars=$("#stars");
+if(big&&!reduce&&"IntersectionObserver" in window){
+  big.textContent="0.0";stars.style.setProperty("--p","0%");
+  const rio=new IntersectionObserver(es=>{if(es[0].isIntersecting){rio.disconnect();const t0=performance.now();
+    (function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);big.textContent=(3.9*e).toFixed(1);stars.style.setProperty("--p",(78*e)+"%");if(k<1)requestAnimationFrame(f)})(t0)}},{threshold:.5});
+  rio.observe(big);
+}
+/* scroll-linked: progress bar, plate rotation, cloud reveal */
+const cs=$("#cs"),csStick=cs.querySelector(".cs-stick"),csImg=cs.querySelector(".cs-img"),clouds=$$(".cloud");
+const plates=[$(".plate img.main"),...$$(".mrow .pl img")];
+const prog=$("#prog");
+let tick=false;
+function frame(){
+  tick=false;
+  const vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+  prog.style.transform="scaleX("+(max>0?scrollY/max:0)+")";
+  if(!reduce){
+    plates.forEach(img=>{const r=img.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;img.style.setProperty("--rot",((r.top+r.height/2-vh/2)*-.14).toFixed(1))});
+    const r=cs.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-vh)));
+    clouds.forEach(c=>c.style.setProperty("--p",p.toFixed(3)));
+    csImg.style.setProperty("--z",(1.35-.35*p).toFixed(3));
+    cs.style.setProperty("--to",Math.max(0,Math.min(1,(p-.4)/.3)).toFixed(3));
+  }
+}
+function onScroll(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);frame();
 const d=new Date();d.setDate(d.getDate()+1);$("#d").value=d.toISOString().slice(0,10);
 $("#form").addEventListener("submit",e=>{
   e.preventDefault();
