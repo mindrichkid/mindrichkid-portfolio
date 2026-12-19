@@ -50,6 +50,14 @@ export const WEBSITES = [
       'A dark, premium restaurant and hotel website with a cloud-reveal scroll intro, rotating dish plates, an animated menu, rooms, party hall, rating highlights and a WhatsApp table booking form. Sample design.',
     features: ['Scroll Animations', 'Animated Menu', 'Table & Room Booking', 'Fully Responsive'],
   },
+  {
+    file: 'barud-coaching.html',
+    title: 'Barud Coaching Center',
+    type: 'Coaching Center Website',
+    description:
+      'A dark, glowing coaching-center website for Class 1 to 12 with teacher profiles, subject highlights, a class picker and a WhatsApp admission form. Sample design.',
+    features: ['Class 1 to 12', 'Teacher Profiles', 'WhatsApp Admission', 'Fully Responsive'],
+  },
 ]
 
 export const HERO_STATS = [
