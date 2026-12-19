@@ -55,7 +55,7 @@ export const WEBSITES = [
     title: 'Barud Coaching Center',
     type: 'Coaching Center Website',
     description:
-      'A dark, glowing coaching-center website for Class 1 to 12 with teacher profiles, subject highlights, a class picker and a WhatsApp admission form. Sample design.',
+      'An orange-and-black coaching-center website for Class 1 to 12 with teacher profiles, subject highlights, a class picker and a WhatsApp admission form. Sample design.',
     features: ['Class 1 to 12', 'Teacher Profiles', 'WhatsApp Admission', 'Fully Responsive'],
   },
 ]
