@@ -20,6 +20,8 @@ export const NAV = [
 export const WEBSITES = [
   {
     file: 'iron-plus-gym.html',
+    blurb: 'Programs, trainers, pricing and a BMI calculator.',
+    thumb: 'site-thumb-gym.webp',
     title: 'Iron Plus Gym',
     type: 'Gym Website',
     description:
@@ -28,6 +30,8 @@ export const WEBSITES = [
   },
   {
     file: 'dental-pro.html',
+    blurb: 'Treatments, doctor profile and WhatsApp appointments.',
+    thumb: 'site-thumb-dental.webp',
     title: 'SmileCare Dental Clinic',
     type: 'Dental Clinic Website',
     description:
@@ -36,6 +40,8 @@ export const WEBSITES = [
   },
   {
     file: 'guddu-sofa-furniture.html',
+    blurb: 'Product catalogue with WhatsApp price enquiry.',
+    thumb: 'site-thumb-guddu.webp',
     title: 'Guddu Sofa Furniture',
     type: 'Furniture Showroom Website',
     description:
@@ -44,6 +50,8 @@ export const WEBSITES = [
   },
   {
     file: 'hotel-diplomat.html',
+    blurb: 'Cloud-reveal intro, animated menu and table booking.',
+    thumb: 'site-thumb-hotel.webp',
     title: 'Hotel Diplomat',
     type: 'Restaurant & Hotel Website',
     description:
@@ -52,6 +60,8 @@ export const WEBSITES = [
   },
   {
     file: 'barud-coaching.html',
+    blurb: 'Class 1 to 12 fees, timing and one-tap contact.',
+    thumb: 'site-thumb-coaching.webp',
     title: 'Barud Coaching Center',
     type: 'Coaching Center Website',
     description:

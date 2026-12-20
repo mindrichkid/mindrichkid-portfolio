@@ -43,3 +43,56 @@ body {
   html { scroll-behavior: auto; }
   .animate-marquee, .animate-glow { animation: none !important; }
 }
+
+/* ── My Work: 3D coverflow carousel ───────────────────── */
+.cf-stage {
+  --cw: clamp(210px, 64vw, 330px);
+  position: relative;
+  height: calc(var(--cw) * 1.4);
+  perspective: 1300px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cf-track { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cf-floor {
+  position: absolute; left: 50%; bottom: -6%; width: min(130%, 880px); height: calc(var(--cw) * .34);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,157,0,.34), rgba(255,106,26,.12) 45%, transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(255,157,0,.14), inset 0 0 60px rgba(255,157,0,.12);
+  filter: blur(.5px);
+}
+.cf-card {
+  position: absolute; left: 50%; top: 0;
+  width: var(--cw); aspect-ratio: 3 / 4; margin-left: calc(var(--cw) / -2);
+  border-radius: 22px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.16);
+  background: #141210;
+  box-shadow: 0 24px 60px -24px rgba(0,0,0,.8);
+  transition: transform .85s cubic-bezier(.22,.9,.28,1), opacity .6s ease, filter .6s ease, box-shadow .6s ease, border-color .6s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.cf-card.is-active {
+  border-color: rgba(255,157,0,.55);
+  box-shadow: 0 30px 90px -20px rgba(255,157,0,.5), 0 0 0 1px rgba(255,157,0,.2);
+}
+.cf-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+.cf-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,5,3,.98) 0%, rgba(8,5,3,.92) 28%, rgba(8,5,3,.5) 44%, rgba(8,5,3,0) 62%); }
+.cf-card:not(.is-active) .cf-shade { background: linear-gradient(to top, rgba(8,5,3,.96) 0%, rgba(8,5,3,.85) 18%, rgba(8,5,3,0) 50%); }
+.cf-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 18px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.cf-eyebrow { margin: 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--color-accent); }
+.cf-title { margin: 0; font-size: clamp(15px, 4.2vw, 20px); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; color: #fff; }
+.cf-desc { margin: 0; font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,.72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cf-btn {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 5px 5px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #fff; color: #111; font: 700 12.5px/1 var(--font-sans);
+}
+.cf-btn span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-accent); color: #111; transition: transform .3s; }
+.cf-btn:hover span { transform: rotate(45deg); }
+.cf-hit { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer; }
+.cf-arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.08); color: #fff; transition: background .2s, color .2s; }
+.cf-arrow:hover { background: var(--color-accent); color: #111; }
+@media (prefers-reduced-motion: reduce) { .cf-card { transition: opacity .2s ease !important; } }
