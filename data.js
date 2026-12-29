@@ -71,10 +71,10 @@ export const WEBSITES = [
 ]
 
 export const HERO_STATS = [
-  'Video Editing',
+  'Motivation Videos',
   'Cinematic Storytelling',
+  'Faceless YouTube Channel',
   'Short-form Content',
-  'Creative Direction',
 ]
 
 export const CONTENT_CATEGORIES = [
@@ -85,3 +85,23 @@ export const CONTENT_CATEGORIES = [
   'Success Mindset',
   'Life Reality',
 ]
+
+// ── Motivational lines (hero, quote bands, footer) ───────
+export const QUOTES = [
+  "Don't let the noise of others' opinions drown out your own inner voice.",
+  'Most of the important things in the world have been accomplished by people who have kept on trying when there seemed to be no hope at all.',
+  'It takes 20 years to make an overnight success.',
+  "I've failed over and over and over again in my life. And that is why I succeed.",
+  'You have power over your mind, not outside events. Realize this, and you will find strength.',
+  'The only way to do great work is to love what you do.',
+  'Success is walking from failure to failure with no loss of enthusiasm.',
+  'Easy does not exist. Either you choose your hard, or life chooses for you.',
+  'Loneliness is not a side effect of success. It is a requirement.',
+  'Work in silence. Let your results make the noise.',
+]
+
+// ── "My Work" PIN lock ───────────────────────────────────
+// The PIN is never stored as plain text. To change it, ask Claude for a new
+// hash, or compute SHA-256 of  WORK_PIN_SALT + yourPin  and paste it below.
+export const WORK_PIN_SALT = 'mindrichkid::'
+export const WORK_PIN_HASH = '5a9c72b07cb31a405e242927ead1ce700d8dd76b8d9e4abd5fc9283024a4557d'

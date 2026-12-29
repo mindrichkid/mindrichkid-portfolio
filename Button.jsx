@@ -5,7 +5,7 @@ const base =
 
 const variants = {
   primary:
-    'bg-accent text-black hover:shadow-[0_0_40px_-6px_rgba(255,157,0,0.7)] hover:brightness-110',
+    'bg-accent text-white hover:shadow-[0_0_40px_-6px_rgba(255,42,54,0.7)] hover:brightness-110',
   light: 'bg-white text-black hover:shadow-[0_0_36px_-8px_rgba(255,255,255,0.55)]',
   ghost:
     'border border-white/15 bg-white/[0.06] text-white backdrop-blur-md hover:border-accent/50 hover:bg-white/10',
@@ -13,8 +13,8 @@ const variants = {
 
 const circle = {
   primary: 'bg-black text-accent',
-  light: 'bg-accent text-black',
-  ghost: 'bg-white/10 text-white group-hover:bg-accent group-hover:text-black',
+  light: 'bg-accent text-white',
+  ghost: 'bg-white/10 text-white group-hover:bg-accent group-hover:text-white',
 }
 
 export default function Button({

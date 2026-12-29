@@ -30,16 +30,16 @@ export default function Contact() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -left-32 -top-32 -z-10 h-[520px] w-[520px] animate-glow rounded-full"
-            style={{ background: 'radial-gradient(closest-side, rgba(255,106,26,0.55), rgba(255,157,0,0.15) 60%, transparent)' }}
+            style={{ background: 'radial-gradient(closest-side, rgba(176,16,28,0.55), rgba(255,42,54,0.15) 60%, transparent)' }}
           />
           <div className="grid gap-12 p-6 sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16">
             <div>
               <p className="mb-3 text-sm font-semibold tracking-wide text-accent">Contact</p>
               <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                Let&apos;s Build Something Powerful.
+                Let&apos;s Create Something Powerful.
               </h2>
               <p className="mt-6 max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
-                Need a website or app for your business? Let&apos;s build it together.
+                Want a video edit, a channel collab or a website for your business? Send me a message.
               </p>
 
               <div className="mt-9 flex flex-col items-start gap-5">

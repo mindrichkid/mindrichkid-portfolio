@@ -2,6 +2,9 @@ import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import Button from './Button.jsx'
 import portrait from './portrait.webp'
+import vortex from './bg-vortex.webp'
+import { QuoteRotator } from './Quotes.jsx'
+import Wordmark from './Wordmark.jsx'
 import { CONTENT_CATEGORIES, HERO_STATS } from './data.js'
 
 const container = {
@@ -25,8 +28,10 @@ export default function Hero() {
       <div
         className="relative isolate overflow-hidden rounded-[2rem] sm:rounded-[2.75rem]"
         style={{
-          background:
-            'linear-gradient(118deg, #ff6a1a 0%, #d9480f 26%, #5a1d0a 56%, #1a0d08 80%, #101010 100%)',
+          backgroundColor: '#050102',
+          backgroundImage: `linear-gradient(115deg, rgba(150,8,20,0.5) 0%, rgba(28,3,6,0.62) 48%, rgba(5,1,2,0.9) 100%), url(${vortex})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
         }}
       >
         {/* cinematic backlight behind the portrait */}
@@ -35,7 +40,7 @@ export default function Hero() {
           style={{
             y: reduce ? 0 : glowY,
             background:
-              'radial-gradient(closest-side, rgba(255,157,0,0.65), rgba(255,106,26,0.25) 55%, transparent 100%)',
+              'radial-gradient(closest-side, rgba(255,42,54,0.65), rgba(176,16,28,0.25) 55%, transparent 100%)',
           }}
           className="animate-glow pointer-events-none absolute -right-24 top-[28%] -z-10 h-[520px] w-[520px] sm:-right-10 sm:h-[760px] sm:w-[760px] lg:right-[2%] lg:top-[6%]"
         />
@@ -72,23 +77,34 @@ export default function Hero() {
               variants={item}
               className="mt-7 text-[11px] font-semibold tracking-[0.28em] text-white/85 sm:text-xs"
             >
-              WEB DEVELOPER &amp; APP DEVELOPER
+              VIDEO CREATOR
             </motion.p>
 
             <motion.h1
               variants={item}
-              className="mt-3 text-[clamp(2.2rem,11.5vw,4.5rem)] font-extrabold leading-[0.95] tracking-tight text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.25)] lg:text-[clamp(3.6rem,7vw,6.5rem)]"
+              className="mt-4 text-[clamp(2.4rem,12.5vw,4.4rem)] leading-none drop-shadow-[0_6px_30px_rgba(0,0,0,0.4)] lg:text-[clamp(3.6rem,6.6vw,6.2rem)]"
             >
-              MINDRICHKID
+              <Wordmark />
             </motion.h1>
+
+            <motion.p
+              variants={item}
+              className="font-display mt-4 text-lg font-semibold tracking-[0.12em] sm:text-2xl"
+            >
+              <span className="text-gold">MINDSET</span> <span className="text-white">IS EVERYTHING</span>
+            </motion.p>
 
             <motion.p
               variants={item}
               className="mt-6 max-w-md text-base leading-relaxed text-white/80 sm:text-lg"
             >
-              I build fast, modern websites and mobile apps that help gyms, clinics and local
-              businesses get more customers online.
+              I create cinematic motivation, discipline and success-mindset videos for YouTube.
+              No face, just powerful words, visuals and sound.
             </motion.p>
+
+            <motion.div variants={item} className="mt-6 max-w-md">
+              <QuoteRotator />
+            </motion.div>
 
             <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
               <Button href="#work" variant="light">
@@ -110,15 +126,15 @@ export default function Hero() {
                   style={{
                     y: reduce ? 0 : portraitY,
                     filter:
-                      'drop-shadow(0 0 40px rgba(255,157,0,0.35)) drop-shadow(0 24px 40px rgba(0,0,0,0.55))',
+                      'drop-shadow(0 0 2px rgba(255,60,70,0.55)) drop-shadow(0 0 46px rgba(255,42,54,0.45)) drop-shadow(0 24px 40px rgba(0,0,0,0.6))',
                   }}
                   className="h-full"
                 >
                   <img
                     src={portrait}
-                    alt="Mindrichkid, web developer and app developer"
-                    width={506}
-                    height={772}
+                    alt="Mindrichkid, faceless video creator"
+                    width={820}
+                    height={1304}
                     fetchPriority="high"
                     decoding="async"
                     style={{

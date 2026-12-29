@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { NAV } from './data.js'
+import dp from './dp.webp'
+import Wordmark from './Wordmark.jsx'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -54,8 +56,8 @@ export default function Navbar() {
           className="flex items-center gap-2 text-sm font-extrabold tracking-[0.14em] sm:text-[15px]"
           onClick={() => setOpen(false)}
         >
-          <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_2px_rgba(255,157,0,0.8)]" />
-          MINDRICHKID
+          <img src={dp} alt="" width="28" height="28" className="h-7 w-7 rounded-full object-cover ring-2 ring-accent/70" />
+          <Wordmark className="text-[17px]" />
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -79,7 +81,7 @@ export default function Navbar() {
           className="group hidden items-center gap-2.5 rounded-full bg-white py-1 pl-4 pr-1 text-[13px] font-semibold text-black md:inline-flex"
         >
           Get in touch
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-black transition group-hover:rotate-45">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-white transition group-hover:rotate-45">
             <ArrowUpRight size={14} strokeWidth={2.6} aria-hidden="true" />
           </span>
         </a>
@@ -124,7 +126,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 flex items-center justify-center rounded-2xl bg-accent py-3.5 text-base font-bold text-black"
+                className="mt-2 flex items-center justify-center rounded-2xl bg-accent py-3.5 text-base font-bold text-white"
               >
                 Get in touch
               </a>

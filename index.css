@@ -1,12 +1,22 @@
 @import "tailwindcss";
 
+@font-face { font-family: "Yellowtail"; font-style: normal; font-weight: 400; font-display: swap; src: url("./font-yellowtail.woff2") format("woff2"); }
+@font-face { font-family: "Special Elite"; font-style: normal; font-weight: 400; font-display: swap; src: url("./font-special-elite.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("./font-cinzel.woff2") format("woff2"); }
+
 @theme {
-  --color-bg: #080808;
-  --color-surface: #151515;
-  --color-accent: #ff9d00;
-  --color-muted: #a5a5a5;
+  --color-bg: #050102;
+  --color-surface: #120709;
+  --color-accent: #ee2b37;
+  --color-neon: #3bd3e6;
+  --color-gold: #f2c230;
+  --color-muted: #b0a4a6;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-script: "Yellowtail", "Brush Script MT", cursive;
+  --font-type: "Special Elite", "Courier New", monospace;
   --animate-marquee: marquee 34s linear infinite;
+  --animate-marquee-slow: marquee 120s linear infinite;
   --animate-glow: glow 7s ease-in-out infinite;
 
   @keyframes marquee {
@@ -35,13 +45,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-::selection { background: var(--color-accent); color: #000; }
+::selection { background: var(--color-accent); color: #fff; }
 
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee, .animate-glow { animation: none !important; }
+  .animate-marquee, .animate-marquee-slow, .animate-glow { animation: none !important; }
 }
 
 /* ── My Work: 3D coverflow carousel ───────────────────── */
@@ -59,8 +69,8 @@ body {
   position: absolute; left: 50%; bottom: -6%; width: min(130%, 880px); height: calc(var(--cw) * .34);
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 40%, rgba(255,157,0,.34), rgba(255,106,26,.12) 45%, transparent 70%);
-  box-shadow: inset 0 0 0 1px rgba(255,157,0,.14), inset 0 0 60px rgba(255,157,0,.12);
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,42,54,.34), rgba(176,16,28,.12) 45%, transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(255,42,54,.14), inset 0 0 60px rgba(255,42,54,.12);
   filter: blur(.5px);
 }
 .cf-card {
@@ -68,19 +78,19 @@ body {
   width: var(--cw); aspect-ratio: 3 / 4; margin-left: calc(var(--cw) / -2);
   border-radius: 22px; overflow: hidden;
   border: 1px solid rgba(255,255,255,.16);
-  background: #141210;
+  background: #12090a;
   box-shadow: 0 24px 60px -24px rgba(0,0,0,.8);
   transition: transform .85s cubic-bezier(.22,.9,.28,1), opacity .6s ease, filter .6s ease, box-shadow .6s ease, border-color .6s ease;
   will-change: transform;
   backface-visibility: hidden;
 }
 .cf-card.is-active {
-  border-color: rgba(255,157,0,.55);
-  box-shadow: 0 30px 90px -20px rgba(255,157,0,.5), 0 0 0 1px rgba(255,157,0,.2);
+  border-color: rgba(255,42,54,.55);
+  box-shadow: 0 30px 90px -20px rgba(255,42,54,.5), 0 0 0 1px rgba(255,42,54,.2);
 }
 .cf-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
-.cf-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,5,3,.98) 0%, rgba(8,5,3,.92) 28%, rgba(8,5,3,.5) 44%, rgba(8,5,3,0) 62%); }
-.cf-card:not(.is-active) .cf-shade { background: linear-gradient(to top, rgba(8,5,3,.96) 0%, rgba(8,5,3,.85) 18%, rgba(8,5,3,0) 50%); }
+.cf-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,2,3,.98) 0%, rgba(6,2,3,.92) 28%, rgba(6,2,3,.5) 44%, rgba(6,2,3,0) 62%); }
+.cf-card:not(.is-active) .cf-shade { background: linear-gradient(to top, rgba(6,2,3,.96) 0%, rgba(6,2,3,.85) 18%, rgba(6,2,3,0) 50%); }
 .cf-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 18px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
 .cf-eyebrow { margin: 0; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--color-accent); }
 .cf-title { margin: 0; font-size: clamp(15px, 4.2vw, 20px); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; color: #fff; }
@@ -90,9 +100,18 @@ body {
   padding: 5px 5px 5px 16px; border: 0; border-radius: 999px; cursor: pointer;
   background: #fff; color: #111; font: 700 12.5px/1 var(--font-sans);
 }
-.cf-btn span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-accent); color: #111; transition: transform .3s; }
+.cf-btn span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-accent); color: #fff; transition: transform .3s; }
 .cf-btn:hover span { transform: rotate(45deg); }
 .cf-hit { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer; }
 .cf-arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.08); color: #fff; transition: background .2s, color .2s; }
-.cf-arrow:hover { background: var(--color-accent); color: #111; }
+.cf-arrow:hover { background: var(--color-accent); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .cf-card { transition: opacity .2s ease !important; } }
+
+.pin-shake { animation: pin-shake .45s cubic-bezier(.36,.07,.19,.97); }
+@keyframes pin-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+@media (prefers-reduced-motion: reduce) { .pin-shake { animation: none; } }

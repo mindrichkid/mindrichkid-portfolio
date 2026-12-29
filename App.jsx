@@ -6,6 +6,7 @@ import Universe from './Universe.jsx'
 import Skills from './Skills.jsx'
 import Contact from './Contact.jsx'
 import Footer from './Footer.jsx'
+import { QuoteBreak, QuoteMarquee } from './Quotes.jsx'
 
 export default function App() {
   return (
@@ -14,9 +15,13 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <QuoteMarquee />
         <Works />
+        <QuoteBreak index={6} />
         <Universe />
+        <QuoteBreak index={7} />
         <Skills />
+        <QuoteBreak index={8} />
         <Contact />
       </main>
       <Footer />

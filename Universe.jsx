@@ -28,14 +28,14 @@ export default function Universe() {
                 <span
                   aria-hidden="true"
                   className="absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 transition duration-700 group-hover:scale-125 group-hover:opacity-100"
-                  style={{ background: 'radial-gradient(closest-side, rgba(255,157,0,0.28), transparent)' }}
+                  style={{ background: 'radial-gradient(closest-side, rgba(255,42,54,0.28), transparent)' }}
                 />
                 <span
                   aria-hidden="true"
                   className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-accent to-transparent transition duration-700 group-hover:scale-x-100"
                 />
                 <div className="relative flex items-start justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent transition duration-500 group-hover:bg-accent group-hover:text-black">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-accent/25 bg-accent/10 text-accent transition duration-500 group-hover:bg-accent group-hover:text-white">
                     <Icon size={22} strokeWidth={2} aria-hidden="true" />
                   </span>
                   <span className="text-xs font-bold text-white/30">0{i + 1}</span>

@@ -8,7 +8,7 @@ export default function VideoCard({ video, active, onPlay, index }) {
   return (
     <Reveal delay={(index % 3) * 0.08} className="w-full">
       <article>
-        <div className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-surface transition duration-500 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_0_55px_-8px_rgba(255,157,0,0.45)]">
+        <div className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-surface transition duration-500 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_0_55px_-8px_rgba(255,42,54,0.45)]">
           {active ? (
             <iframe
               className="absolute inset-0 h-full w-full"
@@ -41,12 +41,12 @@ export default function VideoCard({ video, active, onPlay, index }) {
                 className="absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(80% 50% at 50% 100%, rgba(255,157,0,0.28), transparent 70%), linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%)',
+                    'radial-gradient(80% 50% at 50% 100%, rgba(255,42,54,0.28), transparent 70%), linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%)',
                 }}
               />
               {/* play button */}
               <span className="absolute inset-0 grid place-items-center">
-                <span className="relative grid h-16 w-16 place-items-center rounded-full bg-accent text-black shadow-[0_0_40px_rgba(255,157,0,0.55)] transition duration-300 group-hover:scale-110">
+                <span className="relative grid h-16 w-16 place-items-center rounded-full bg-accent text-white shadow-[0_0_40px_rgba(255,42,54,0.55)] transition duration-300 group-hover:scale-110">
                   <span
                     aria-hidden="true"
                     className="absolute inset-0 animate-ping rounded-full bg-accent/40 [animation-duration:2.4s]"

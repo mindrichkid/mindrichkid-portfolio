@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Monitor, Smartphone, X } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Lock, LockOpen, Monitor, Smartphone, X } from 'lucide-react'
 import SectionHeading from './SectionHeading.jsx'
 import Reveal from './Reveal.jsx'
-import { WEBSITES } from './data.js'
+import { WEBSITES, WORK_PIN_HASH, WORK_PIN_SALT } from './data.js'
 
 function WebCard({ site, onClose }) {
   const [mode, setMode] = useState('desktop')
@@ -13,7 +13,7 @@ function WebCard({ site, onClose }) {
       id={`work-panel-${site.file}`}
       role="tabpanel"
       aria-label={site.title}
-      className="overflow-hidden rounded-3xl border border-white/10 bg-surface transition duration-500 hover:border-accent/40 hover:shadow-[0_0_60px_-12px_rgba(255,157,0,0.4)]"
+      className="overflow-hidden rounded-3xl border border-white/10 bg-surface transition duration-500 hover:border-accent/40 hover:shadow-[0_0_60px_-12px_rgba(255,42,54,0.4)]"
     >
       {/* browser top bar */}
       <div className="flex items-center gap-3 border-b border-white/10 bg-black/40 px-4 py-3">
@@ -37,7 +37,7 @@ function WebCard({ site, onClose }) {
               aria-pressed={mode === key}
               onClick={() => setMode(key)}
               className={`grid h-7 w-9 place-items-center rounded-full transition ${
-                mode === key ? 'bg-accent text-black' : 'text-white/60 hover:text-white'
+                mode === key ? 'bg-accent text-white' : 'text-white/60 hover:text-white'
               }`}
             >
               <Icon size={15} aria-hidden="true" />
@@ -48,7 +48,7 @@ function WebCard({ site, onClose }) {
           type="button"
           aria-label="Close preview"
           onClick={onClose}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[0.08] text-white/70 transition hover:bg-accent hover:text-black"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[0.08] text-white/70 transition hover:bg-accent hover:text-white"
         >
           <X size={16} aria-hidden="true" />
         </button>
@@ -88,7 +88,7 @@ function WebCard({ site, onClose }) {
           href={`./${site.file}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex shrink-0 items-center justify-center gap-3 self-start rounded-full bg-accent py-1.5 pl-6 pr-1.5 text-sm font-semibold text-black transition duration-300 hover:shadow-[0_0_40px_-6px_rgba(255,157,0,0.7)] active:scale-[0.97] lg:self-auto"
+          className="group inline-flex shrink-0 items-center justify-center gap-3 self-start rounded-full bg-accent py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white transition duration-300 hover:shadow-[0_0_40px_-6px_rgba(255,42,54,0.7)] active:scale-[0.97] lg:self-auto"
         >
           Open Live Website
           <span className="grid h-9 w-9 place-items-center rounded-full bg-black text-accent transition group-hover:rotate-45">
@@ -282,10 +282,118 @@ function Carousel({ sites, active, setActive, onOpen, paused }) {
   )
 }
 
+const STORE_KEY = 'mrk-work-unlocked'
+
+async function sha256(text) {
+  const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+function PinGate({ onUnlock }) {
+  const [pin, setPin] = useState('')
+  const [msg, setMsg] = useState('')
+  const [shake, setShake] = useState(false)
+  const [wait, setWait] = useState(0)
+  const fails = useRef(0)
+
+  useEffect(() => {
+    if (wait <= 0) return
+    const id = setTimeout(() => setWait((s) => s - 1), 1000)
+    return () => clearTimeout(id)
+  }, [wait])
+
+  const check = async (value) => {
+    if (wait > 0 || value.length !== 4) return
+    if (!window.crypto?.subtle) {
+      setMsg('Open this site with https to use the PIN.')
+      return
+    }
+    const ok = (await sha256(WORK_PIN_SALT + value)) === WORK_PIN_HASH
+    if (ok) {
+      try {
+        sessionStorage.setItem(STORE_KEY, '1')
+      } catch {
+        /* private mode: unlock for this visit only */
+      }
+      onUnlock()
+      return
+    }
+    fails.current += 1
+    setPin('')
+    setShake(true)
+    setTimeout(() => setShake(false), 450)
+    if (fails.current >= 5) {
+      fails.current = 0
+      setWait(30)
+      setMsg('Too many tries. Wait 30 seconds.')
+    } else {
+      setMsg('Wrong PIN. Try again.')
+    }
+  }
+
+  const onChange = (e) => {
+    const v = e.target.value.replace(/\D/g, '').slice(0, 4)
+    setPin(v)
+    if (v.length === 4) check(v)
+    else if (!wait) setMsg('')
+  }
+
+  return (
+    <div
+      className={`mx-auto mt-12 w-full max-w-sm rounded-[2rem] border border-white/10 bg-surface p-7 text-center shadow-[0_30px_90px_-30px_rgba(255,42,54,0.45)] sm:p-9 ${
+        shake ? 'pin-shake' : ''
+      }`}
+    >
+      <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent shadow-[0_0_40px_-6px_rgba(255,42,54,0.6)]">
+        <Lock size={26} aria-hidden="true" />
+      </span>
+      <h3 className="mt-6 text-xl font-bold tracking-tight">This work is locked</h3>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">Client projects are private. Enter the 4-digit PIN to view them.</p>
+
+      <label htmlFor="work-pin" className="sr-only">
+        4-digit PIN
+      </label>
+      <input
+        id="work-pin"
+        type="password"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        autoComplete="off"
+        maxLength={4}
+        value={pin}
+        disabled={wait > 0}
+        onChange={onChange}
+        placeholder="••••"
+        className="mt-6 w-full rounded-2xl border border-white/12 bg-black/50 py-4 text-center text-2xl font-bold tracking-[0.7em] text-white placeholder:text-white/25 focus:border-accent/70 focus:outline-none disabled:opacity-50"
+      />
+      <p aria-live="polite" className="mt-3 min-h-5 text-[13px] font-medium text-accent">
+        {wait > 0 ? `Too many tries. Wait ${wait}s.` : msg}
+      </p>
+    </div>
+  )
+}
+
 export default function Works() {
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState(null)
+  const [unlocked, setUnlocked] = useState(() => {
+    try {
+      return sessionStorage.getItem(STORE_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
   const panel = useRef(null)
+
+  const lockAgain = () => {
+    try {
+      sessionStorage.removeItem(STORE_KEY)
+    } catch {
+      /* ignore */
+    }
+    setOpen(null)
+    setUnlocked(false)
+  }
 
   useEffect(() => {
     if (open === null) return
@@ -301,24 +409,45 @@ export default function Works() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px]"
         style={{
           background:
-            'radial-gradient(50% 55% at 50% 0%, rgba(255,157,0,0.12), transparent 70%), radial-gradient(40% 40% at 85% 55%, rgba(255,106,26,0.08), transparent 70%)',
+            'radial-gradient(50% 55% at 50% 0%, rgba(255,42,54,0.12), transparent 70%), radial-gradient(40% 40% at 85% 55%, rgba(176,16,28,0.08), transparent 70%)',
         }}
       />
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="My Work"
-          title="Websites I Build"
-          sub="Modern, fast and fully responsive websites for businesses. Swipe or tap a card, then press View Website to open the live preview."
+          title={unlocked ? 'Websites I Build' : 'Private Projects'}
+          sub={
+            unlocked
+              ? 'Modern, fast and fully responsive websites for businesses. Swipe or tap a card, then press View Website to open the live preview.'
+              : 'My client websites are kept private. Unlock with the PIN to see them.'
+          }
         />
 
-        <Reveal className="mt-12">
-          <Carousel sites={WEBSITES} active={active} setActive={setActive} onOpen={(i) => setOpen(i)} paused={open !== null} />
-        </Reveal>
+        {!unlocked && <PinGate onUnlock={() => setUnlocked(true)} />}
 
-        {open !== null && (
-          <div ref={panel} className="mt-12">
-            <WebCard key={WEBSITES[open].file} site={WEBSITES[open]} onClose={() => setOpen(null)} />
-          </div>
+        {unlocked && (
+          <>
+            <Reveal className="mt-12">
+              <Carousel sites={WEBSITES} active={active} setActive={setActive} onOpen={(i) => setOpen(i)} paused={open !== null} />
+            </Reveal>
+
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={lockAgain}
+                className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-[13px] font-semibold text-white/75 transition hover:border-accent/50 hover:text-white"
+              >
+                <LockOpen size={15} aria-hidden="true" />
+                Lock again
+              </button>
+            </div>
+
+            {open !== null && (
+              <div ref={panel} className="mt-12">
+                <WebCard key={WEBSITES[open].file} site={WEBSITES[open]} onClose={() => setOpen(null)} />
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>
