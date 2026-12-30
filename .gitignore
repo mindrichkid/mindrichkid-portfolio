@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.backup
+*.old
+*.sql
+*.pem
+*.key
+.DS_Store
+.vscode/

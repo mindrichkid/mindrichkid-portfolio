@@ -28,17 +28,17 @@ export default function Skills() {
           {skills.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="last:sm:col-span-2">
               <Reveal delay={(i % 2) * 0.08} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.06]">
+                <div className="group relative h-full overflow-hidden rounded-sm border border-white/15 bg-white/[0.03] p-6 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.06]">
                   <span
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent opacity-0 transition duration-500 group-hover:opacity-100"
                   />
                   <div className="flex items-start gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-sm border border-accent/40 bg-accent/10 text-accent">
                       <Icon size={20} aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="text-lg font-bold tracking-tight">{title}</h3>
+                      <h3 className="font-display text-lg font-bold uppercase tracking-wide">{title}</h3>
                       <p className="mt-1 text-[15px] leading-relaxed text-muted">{text}</p>
                     </div>
                   </div>

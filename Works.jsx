@@ -284,16 +284,30 @@ function Carousel({ sites, active, setActive, onOpen, paused }) {
 
 const STORE_KEY = 'mrk-work-unlocked'
 
-async function sha256(text) {
-  const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
+// PBKDF2 (210k rounds) makes every PIN guess slow instead of instant.
+async function derive(pin, salt) {
+  const enc = new TextEncoder()
+  const key = await window.crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits'])
+  const bits = await window.crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 210000 },
+    key,
+    256,
+  )
+  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
 function PinGate({ onUnlock }) {
   const [pin, setPin] = useState('')
   const [msg, setMsg] = useState('')
   const [shake, setShake] = useState(false)
-  const [wait, setWait] = useState(0)
+  const LOCK_KEY = 'mrk-pin-lock'
+  const [wait, setWait] = useState(() => {
+    try {
+      return Math.max(0, Math.ceil((Number(localStorage.getItem(LOCK_KEY)) - Date.now()) / 1000)) || 0
+    } catch {
+      return 0
+    }
+  })
   const fails = useRef(0)
 
   useEffect(() => {
@@ -308,7 +322,7 @@ function PinGate({ onUnlock }) {
       setMsg('Open this site with https to use the PIN.')
       return
     }
-    const ok = (await sha256(WORK_PIN_SALT + value)) === WORK_PIN_HASH
+    const ok = (await derive(value, WORK_PIN_SALT)) === WORK_PIN_HASH
     if (ok) {
       try {
         sessionStorage.setItem(STORE_KEY, '1')
@@ -324,8 +338,13 @@ function PinGate({ onUnlock }) {
     setTimeout(() => setShake(false), 450)
     if (fails.current >= 5) {
       fails.current = 0
-      setWait(30)
-      setMsg('Too many tries. Wait 30 seconds.')
+      setWait(60)
+      try {
+        localStorage.setItem(LOCK_KEY, String(Date.now() + 60000))
+      } catch {
+        /* ignore */
+      }
+      setMsg('Too many tries. Wait 60 seconds.')
     } else {
       setMsg('Wrong PIN. Try again.')
     }
@@ -340,7 +359,7 @@ function PinGate({ onUnlock }) {
 
   return (
     <div
-      className={`mx-auto mt-12 w-full max-w-sm rounded-[2rem] border border-white/10 bg-surface p-7 text-center shadow-[0_30px_90px_-30px_rgba(255,42,54,0.45)] sm:p-9 ${
+      className={`mx-auto mt-12 w-full max-w-sm rounded-sm border border-white/15 bg-surface p-7 text-center shadow-[0_30px_90px_-30px_rgba(255,42,54,0.45)] sm:p-9 ${
         shake ? 'pin-shake' : ''
       }`}
     >

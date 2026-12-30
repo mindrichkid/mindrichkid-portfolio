@@ -75,7 +75,7 @@ export const WEBSITES = [
 export const HERO_STATS = [
   'Motivation Videos',
   'Cinematic Storytelling',
-  'Faceless YouTube Channel',
+  'Motivation YouTube Channel',
   'Short-form Content',
 ]
 
@@ -105,8 +105,8 @@ export const QUOTES = [
 // ── "My Work" PIN lock ───────────────────────────────────
 // The PIN is never stored as plain text. To change it, ask Claude for a new
 // hash, or compute SHA-256 of  WORK_PIN_SALT + yourPin  and paste it below.
-export const WORK_PIN_SALT = 'mindrichkid::'
-export const WORK_PIN_HASH = '5a9c72b07cb31a405e242927ead1ce700d8dd76b8d9e4abd5fc9283024a4557d'
+export const WORK_PIN_SALT = 'mindrichkid::v2::'
+export const WORK_PIN_HASH = '03b85c1ece6326298156d24b19f670716a335526319761365a33610e30cfb2ce'
 
 
 // ── Channel links ────────────────────────────────────────
@@ -126,6 +126,13 @@ export const LINKS = {
 // Empty = the PDF still downloads, but no details are collected.
 export const WEB3FORMS_KEY = ''
 
+// ── Paid PDF (UPI) ───────────────────────────────────────
+// Put your UPI ID (e.g. 'name@okhdfcbank') between the quotes.
+// Empty = PDF stays FREE (name + number form only).
+export const UPI_ID = ''
+export const UPI_NAME = 'Mindrichkid'
+export const PDF_PRICE = 29
+
 // ── Latest videos (YouTube Shorts IDs) ───────────────────
 export const VIDEOS = [
   { id: 'xXjSoxI6Pfo', title: 'Mindset Short #1' },
@@ -137,9 +144,9 @@ export const VIDEOS = [
 
 // ── Courses (coming soon, no prices yet) ─────────────────
 export const COURSES = [
-  { title: 'Morning Routine Course', text: 'Subah ka ek system jo poora din badal de.', tag: 'Course' },
-  { title: 'Discipline Challenge, 21 Din', text: 'Roz ek mission. 21 din me aadat ban jaati hai.', tag: 'Challenge' },
-  { title: 'Communication & Confidence', text: 'Bolna seekho, dar nikaalo, logon ke saamne tikke raho.', tag: 'Course' },
+  { big: 'MORNING', title: 'Morning Routine Course', text: 'Subah ka ek system jo poora din badal de.', tag: 'Course' },
+  { big: 'DISCIPLINE', title: 'Discipline Challenge, 21 Din', text: 'Roz ek mission. 21 din me aadat ban jaati hai.', tag: 'Challenge' },
+  { big: 'CONFIDENCE', title: 'Communication & Confidence', text: 'Bolna seekho, dar nikaalo, logon ke saamne tikke raho.', tag: 'Course' },
 ]
 
 // ── Blog posts (static pages in the repo root) ───────────

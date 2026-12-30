@@ -1,14 +1,14 @@
 import { ArrowUpRight } from 'lucide-react'
 
 const base =
-  'group inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold transition duration-300 active:scale-[0.97]'
+  'font-type group inline-flex items-center gap-3 rounded-[3px] py-1.5 pl-5 pr-1.5 text-[13px] font-bold uppercase tracking-[0.12em] shadow-[4px_4px_0_rgba(0,0,0,0.65)] transition duration-200 hover:-translate-x-px hover:-translate-y-px active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
 
 const variants = {
   primary:
     'bg-accent text-white hover:shadow-[0_0_40px_-6px_rgba(255,42,54,0.7)] hover:brightness-110',
   light: 'bg-white text-black hover:shadow-[0_0_36px_-8px_rgba(255,255,255,0.55)]',
   ghost:
-    'border border-white/15 bg-white/[0.06] text-white backdrop-blur-md hover:border-accent/50 hover:bg-white/10',
+    'border-2 border-white/30 bg-black/40 text-white hover:border-accent hover:bg-white/10',
 }
 
 const circle = {
@@ -31,7 +31,7 @@ export default function Button({
     <>
       <span>{children}</span>
       <span
-        className={`grid h-9 w-9 place-items-center rounded-full transition duration-300 group-hover:rotate-45 ${circle[variant]}`}
+        className={`grid h-9 w-9 place-items-center rounded-[2px] transition duration-300 group-hover:rotate-12 ${circle[variant]}`}
       >
         <Icon size={16} strokeWidth={2.4} aria-hidden="true" />
       </span>

@@ -28,7 +28,7 @@ export default function Hero() {
   return (
     <section id="home" ref={ref} className="px-2 pt-2 sm:px-4 sm:pt-4">
       <div
-        className="relative isolate overflow-hidden rounded-[2rem] sm:rounded-[2.75rem]"
+        className="relative isolate overflow-hidden marks rounded-sm"
         style={{
           backgroundColor: '#050102',
           backgroundImage: `linear-gradient(115deg, rgba(150,8,20,0.5) 0%, rgba(28,3,6,0.62) 48%, rgba(5,1,2,0.9) 100%), url(${vortex})`,
@@ -100,8 +100,8 @@ export default function Hero() {
               variants={item}
               className="mt-6 max-w-md text-base leading-relaxed text-white/80 sm:text-lg"
             >
-              I create cinematic motivation, discipline and success-mindset videos for YouTube.
-              No face, just powerful words, visuals and sound.
+              Main cinematic motivation, discipline aur success-mindset videos banata hoon.
+              Powerful words, visuals aur sound, jo mushkil me bhi chalte rehne ki taakat de.
             </motion.p>
 
             <motion.p variants={item} className="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -141,7 +141,7 @@ export default function Hero() {
                 >
                   <img
                     src={portrait}
-                    alt="Mindrichkid, faceless video creator"
+                    alt="Mindrichkid, motivation video creator"
                     width={820}
                     height={1304}
                     fetchPriority="high"

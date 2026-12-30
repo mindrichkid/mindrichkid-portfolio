@@ -45,7 +45,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className={`relative mx-auto flex max-w-5xl items-center justify-between rounded-full border px-4 py-2 backdrop-blur-xl transition-colors duration-500 sm:px-5 ${
+        className={`relative mx-auto flex max-w-5xl items-center justify-between rounded-md border px-4 py-2 backdrop-blur-xl transition-colors duration-500 sm:px-5 ${
           scrolled || open
             ? 'border-white/10 bg-[#0c0c0c]/80 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)]'
             : 'border-white/10 bg-black/25'
@@ -65,7 +65,7 @@ export default function Navbar() {
             <li key={n.id}>
               <a
                 href={n.href}
-                className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+                className={`rounded-md px-4 py-2 text-[13px] font-medium transition-colors ${
                   active === n.id ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white'
                 }`}
                 aria-current={active === n.id ? 'true' : undefined}
@@ -78,7 +78,7 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="group hidden items-center gap-2.5 rounded-full bg-white py-1 pl-4 pr-1 text-[13px] font-semibold text-black md:inline-flex"
+          className="group hidden items-center gap-2.5 rounded-md bg-white py-1 pl-4 pr-1 text-[13px] font-semibold text-black md:inline-flex"
         >
           Get in touch
           <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-white transition group-hover:rotate-45">

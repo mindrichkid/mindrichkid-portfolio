@@ -26,7 +26,7 @@ export default function About() {
         {/* Portrait card */}
         <Reveal className="lg:col-span-5">
           <div
-            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] border border-white/10"
+            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden marks rounded-sm border border-white/10"
             style={{
               backgroundColor: '#0a0204',
               backgroundImage: `radial-gradient(90% 70% at 50% 85%, rgba(255,42,54,0.45), rgba(120,10,18,0.2) 55%, transparent 80%), linear-gradient(180deg, rgba(5,1,2,0.35), rgba(5,1,2,0.7)), url(${vortex})`,
@@ -57,11 +57,11 @@ export default function About() {
                 draggable="false"
               />
             </motion.div>
-            <div className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] backdrop-blur-md">
+            <div className="absolute left-4 top-4 rounded-sm border border-white/15 bg-black/40 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] backdrop-blur-md">
               <Wordmark />
             </div>
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm font-medium text-white/85 backdrop-blur-md">
-              Faceless Video Creator
+            <div className="absolute inset-x-4 bottom-4 rounded-sm border border-white/10 bg-black/45 px-4 py-3 text-sm font-medium text-white/85 backdrop-blur-md">
+              Motivation Video Creator
             </div>
           </div>
         </Reveal>
@@ -71,20 +71,20 @@ export default function About() {
           <Reveal>
             <p className="mb-3 text-sm font-semibold tracking-wide text-accent">Behind the Channel</p>
             <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-              Faceless,
+              Words that
               <br />
-              Not Voiceless.
+              hit different.
             </h2>
           </Reveal>
 
           <Reveal delay={0.1} className="mt-7 max-w-xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
             <p>
-              I&apos;m <span className="font-semibold text-white">Mindrichkid</span>, a faceless
+              I&apos;m <span className="font-semibold text-white">Mindrichkid</span>, a motivation
               video creator on YouTube. I make cinematic videos about motivation, discipline,
               emotional stories and the success mindset.
             </p>
             <p>
-              No face, just powerful words, visuals and sound that help people keep going when it
+              Powerful words, visuals and sound that help people keep going when it
               gets hard. I also design websites for local businesses.
             </p>
           </Reveal>
@@ -93,7 +93,7 @@ export default function About() {
             {pillars.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur transition duration-300 hover:border-accent/40 hover:bg-white/[0.06]"
+                className="rounded-sm border border-white/15 bg-white/[0.03] p-4 backdrop-blur transition duration-300 hover:border-accent/40 hover:bg-white/[0.06]"
               >
                 <Icon size={18} className="text-accent" aria-hidden="true" />
                 <h3 className="mt-3 text-sm font-bold">{title}</h3>

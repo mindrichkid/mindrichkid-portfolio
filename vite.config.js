@@ -16,7 +16,8 @@ const copyWebsites = () => ({
       .filter(
         (f) =>
           (f.endsWith('.html') && f !== 'index.html') ||
-          /^(gym|dental|salon|clinic|coaching|site)-.*\.(webp|jpg|jpeg|png|mp4|webm)$/i.test(f),
+          /^(gym|dental|salon|clinic|coaching|site)-.*\.(webp|jpg|jpeg|png|mp4|webm)$/i.test(f) ||
+          /^font-(playfair|playfair-italic|manrope)\.woff2$/.test(f),
       )
       .forEach((f) => copyFileSync(f, `dist/${f}`))
   },

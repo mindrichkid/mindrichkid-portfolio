@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import SectionHeading from './SectionHeading.jsx'
 import { POSTS, QUOTES } from './data.js'
@@ -7,6 +6,7 @@ const dayOfYear = () => {
   const d = new Date()
   return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000)
 }
+const tilt = ['-rotate-[1.2deg]', 'rotate-[0.8deg]', '-rotate-[0.5deg]']
 
 export default function Blog() {
   const quote = QUOTES[dayOfYear() % QUOTES.length]
@@ -16,26 +16,25 @@ export default function Blog() {
         <SectionHeading eyebrow="Blog & Suvichar" title="Padho. Seekho. Amal karo." />
 
         <Reveal className="mt-10">
-          <div className="rounded-3xl border border-gold/25 bg-gradient-to-br from-[#1c0a0d] to-surface p-6 sm:p-9">
-            <p className="text-xs font-semibold tracking-[0.2em] text-gold">AAJ KA SUVICHAR</p>
-            <p className="mt-4 max-w-3xl text-2xl font-bold leading-snug sm:text-3xl">&ldquo;{quote}&rdquo;</p>
+          <div className="relative mx-auto max-w-3xl border-2 border-dashed border-gold/60 bg-[#1a0d0f] px-6 py-8 sm:px-10">
+            <p className="font-type text-[12px] tracking-[0.3em] text-gold">▌AAJ KA SUVICHAR</p>
+            <p className="font-display mt-4 text-xl italic leading-snug text-white sm:text-2xl">&ldquo;{quote}&rdquo;</p>
+            <p className="font-script mt-4 text-right text-2xl text-accent">- Mindrichkid</p>
           </div>
         </Reveal>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
           {POSTS.map((p, i) => (
             <Reveal key={p.file} delay={i * 0.08}>
-              <a
-                href={p.file}
-                className="group flex h-full flex-col rounded-3xl border border-white/10 bg-surface p-6 transition hover:border-accent/50 sm:p-7"
-              >
-                <p className="text-xs font-semibold tracking-[0.18em] text-accent">{p.read} PADHAI</p>
-                <h3 className="mt-3 text-xl font-bold leading-snug">{p.title}</h3>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-white/65">{p.text}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white/80 transition group-hover:text-accent">
-                  Padho <ArrowUpRight size={16} aria-hidden="true" />
-                </span>
-              </a>
+              <div className={`relative ${tilt[i]} transition duration-300 hover:rotate-0`}>
+                <span className="tape" aria-hidden="true" />
+                <a href={p.file} className="paper font-display group block px-6 pb-7 pt-8">
+                  <p className="border-b-2 border-double border-black/50 pb-2 text-[10px] tracking-[0.3em]">MINDRICHKID TIMES · {p.read.toUpperCase()}</p>
+                  <h3 className="font-display mt-4 text-[1.4rem] font-black leading-[1.15]">{p.title}</h3>
+                  <p className="mt-3 text-[14px] leading-relaxed">{p.text}</p>
+                  <span className="mt-5 inline-block text-[12px] font-bold uppercase tracking-[0.2em] underline underline-offset-4 group-hover:text-[#b0101c]">Poora padho ▸</span>
+                </a>
+              </div>
             </Reveal>
           ))}
         </div>

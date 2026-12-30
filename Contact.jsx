@@ -4,20 +4,29 @@ import { Youtube, Instagram, Facebook } from './Icons.jsx'
 import Reveal from './Reveal.jsx'
 import Button from './Button.jsx'
 import { CONTACT_EMAIL, LINKS } from './data.js'
+import { tooSoon, clean, HONEYPOT_STYLE } from './antiSpam.js'
 
 const field =
   'w-full rounded-2xl border border-white/10 bg-black/40 px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 transition focus:border-accent/60 focus:bg-black/60 focus:outline-none'
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' })
   const [sent, setSent] = useState(false)
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
   const onSubmit = (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Project inquiry from ${form.name}`)
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)
+    if (form.website) {
+      setSent(true) // bot: do nothing
+      return
+    }
+    if (tooSoon('mrk-contact-last', 15000)) return
+    const name = clean(form.name, 80)
+    const subject = encodeURIComponent(`Project inquiry from ${name}`)
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${clean(form.email, 120)}\n\n${String(form.message).slice(0, 2000)}`,
+    )
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
     setSent(true)
   }
@@ -26,7 +35,7 @@ export default function Contact() {
     <section id="contact" className="relative px-2 py-16 sm:px-4 sm:py-24">
       <Reveal>
         <div
-          className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-surface sm:rounded-[2.75rem]"
+          className="relative isolate mx-auto max-w-7xl overflow-hidden marks rounded-sm border border-white/10 bg-surface"
         >
           <div
             aria-hidden="true"
@@ -59,7 +68,7 @@ export default function Contact() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:border-accent/60 hover:text-white"
+                      className="inline-flex items-center gap-2 rounded-[3px] border-2 border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:border-accent/60 hover:text-white"
                     >
                       <Icon size={16} aria-hidden="true" /> {label}
                     </a>
@@ -84,6 +93,7 @@ export default function Contact() {
               className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md sm:p-7"
             >
               <div className="space-y-4">
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={onChange} style={HONEYPOT_STYLE} />
                 <div>
                   <label htmlFor="name" className="mb-2 block text-xs font-semibold tracking-wide text-white/60">
                     Name
@@ -93,6 +103,7 @@ export default function Contact() {
                     name="name"
                     type="text"
                     required
+                    maxLength={80}
                     autoComplete="name"
                     placeholder="Your name"
                     value={form.name}
@@ -109,6 +120,7 @@ export default function Contact() {
                     name="email"
                     type="email"
                     required
+                    maxLength={120}
                     autoComplete="email"
                     placeholder="you@example.com"
                     value={form.email}
@@ -124,6 +136,7 @@ export default function Contact() {
                     id="message"
                     name="message"
                     required
+                    maxLength={2000}
                     rows={5}
                     placeholder="Tell me about your project…"
                     value={form.message}
