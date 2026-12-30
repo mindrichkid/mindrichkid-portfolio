@@ -9,8 +9,10 @@ export const CONTACT_EMAIL = 'ansan13114192118@gmail.com'
 export const NAV = [
   { label: 'Home', href: '#home', id: 'home' },
   { label: 'About', href: '#about', id: 'about' },
+  { label: 'Videos', href: '#videos', id: 'videos' },
+  { label: 'Free PDF', href: '#gift', id: 'gift' },
+  { label: 'Blog', href: '#blog', id: 'blog' },
   { label: 'My Work', href: '#work', id: 'work' },
-  { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ]
 
@@ -105,3 +107,59 @@ export const QUOTES = [
 // hash, or compute SHA-256 of  WORK_PIN_SALT + yourPin  and paste it below.
 export const WORK_PIN_SALT = 'mindrichkid::'
 export const WORK_PIN_HASH = '5a9c72b07cb31a405e242927ead1ce700d8dd76b8d9e4abd5fc9283024a4557d'
+
+
+// ── Channel links ────────────────────────────────────────
+// WhatsApp channel / Telegram: paste the link between the quotes and the
+// button appears automatically. Leave '' to keep it hidden.
+export const LINKS = {
+  youtube: 'https://youtube.com/@mindrichkid',
+  instagram: 'https://www.instagram.com/mindrichkid2',
+  facebook: 'https://www.facebook.com/share/1S3GXnQYiB/',
+  whatsappChannel: '',
+  telegram: '',
+}
+
+// ── Free gift lead capture ───────────────────────────────
+// Free key from web3forms.com (enter your email there, they send you a key).
+// Paste it here and every Name + WhatsApp/Email goes to your inbox.
+// Empty = the PDF still downloads, but no details are collected.
+export const WEB3FORMS_KEY = ''
+
+// ── Latest videos (YouTube Shorts IDs) ───────────────────
+export const VIDEOS = [
+  { id: 'xXjSoxI6Pfo', title: 'Mindset Short #1' },
+  { id: 'C02_z2d5kVQ', title: 'Mindset Short #2' },
+  { id: 'zokpOxgaO_Q', title: 'Mindset Short #3' },
+  { id: 'bTQrvsI90Cc', title: 'Mindset Short #4' },
+  { id: 'wR4R98-mZ9Q', title: 'Mindset Short #5' },
+]
+
+// ── Courses (coming soon, no prices yet) ─────────────────
+export const COURSES = [
+  { title: 'Morning Routine Course', text: 'Subah ka ek system jo poora din badal de.', tag: 'Course' },
+  { title: 'Discipline Challenge, 21 Din', text: 'Roz ek mission. 21 din me aadat ban jaati hai.', tag: 'Challenge' },
+  { title: 'Communication & Confidence', text: 'Bolna seekho, dar nikaalo, logon ke saamne tikke raho.', tag: 'Course' },
+]
+
+// ── Blog posts (static pages in the repo root) ───────────
+export const POSTS = [
+  {
+    file: 'blog-subah-jaldi-kaise-uthe.html',
+    title: 'Subah jaldi kaise uthe?',
+    text: '5 chhote steps jo alarm se ladai khatam kar dete hain.',
+    read: '2 min',
+  },
+  {
+    file: 'blog-padhai-me-mann-kaise-lagaye.html',
+    title: 'Padhai me mann kaise lagaye?',
+    text: 'Focus ki problem motivation ki nahi, system ki hoti hai.',
+    read: '2 min',
+  },
+  {
+    file: 'blog-discipline-motivation-nahi-system.html',
+    title: 'Discipline motivation nahi, system hai',
+    text: 'Mood pe chalne wale log jeet nahi paate. System pe chalo.',
+    read: '2 min',
+  },
+]

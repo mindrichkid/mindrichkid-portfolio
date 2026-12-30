@@ -5,7 +5,9 @@ import portrait from './portrait.webp'
 import vortex from './bg-vortex.webp'
 import { QuoteRotator } from './Quotes.jsx'
 import Wordmark from './Wordmark.jsx'
-import { CONTENT_CATEGORIES, HERO_STATS } from './data.js'
+import { Download } from 'lucide-react'
+import { Youtube } from './Icons.jsx'
+import { CONTENT_CATEGORIES, HERO_STATS, LINKS } from './data.js'
 
 const container = {
   hidden: {},
@@ -102,13 +104,20 @@ export default function Hero() {
               No face, just powerful words, visuals and sound.
             </motion.p>
 
+            <motion.p variants={item} className="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Roz 1% Better Bano.
+            </motion.p>
+
             <motion.div variants={item} className="mt-6 max-w-md">
               <QuoteRotator />
             </motion.div>
 
             <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
-              <Button href="#work" variant="light">
-                Explore My Work
+              <Button href={LINKS.youtube} external icon={Youtube} variant="primary">
+                YouTube Subscribe
+              </Button>
+              <Button href="#gift" icon={Download} variant="light">
+                Free E-book Download
               </Button>
             </motion.div>
           </motion.div>

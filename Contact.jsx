@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Mail, Send } from 'lucide-react'
+import { Mail, Send, MessageCircle, Send as Tg } from 'lucide-react'
+import { Youtube, Instagram, Facebook } from './Icons.jsx'
 import Reveal from './Reveal.jsx'
 import Button from './Button.jsx'
-import { CONTACT_EMAIL } from './data.js'
+import { CONTACT_EMAIL, LINKS } from './data.js'
 
 const field =
   'w-full rounded-2xl border border-white/10 bg-black/40 px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 transition focus:border-accent/60 focus:bg-black/60 focus:outline-none'
@@ -42,7 +43,30 @@ export default function Contact() {
                 Want a video edit, a channel collab or a website for your business? Send me a message.
               </p>
 
-              <div className="mt-9 flex flex-col items-start gap-5">
+              <p className="mt-9 text-xs font-semibold tracking-[0.2em] text-gold">JOIN THE COMMUNITY</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {[
+                  ['YouTube', LINKS.youtube, Youtube],
+                  ['Instagram', LINKS.instagram, Instagram],
+                  ['Facebook', LINKS.facebook, Facebook],
+                  ['WhatsApp Channel', LINKS.whatsappChannel, MessageCircle],
+                  ['Telegram', LINKS.telegram, Tg],
+                ]
+                  .filter(([, href]) => href)
+                  .map(([label, href, Icon]) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:border-accent/60 hover:text-white"
+                    >
+                      <Icon size={16} aria-hidden="true" /> {label}
+                    </a>
+                  ))}
+              </div>
+
+              <div className="mt-7 flex flex-col items-start gap-5">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="group inline-flex items-center gap-3 text-[15px] font-medium text-white/80 transition hover:text-accent"
