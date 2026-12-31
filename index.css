@@ -160,3 +160,7 @@ body::after {
 .stamp { display: inline-block; transform: rotate(-6deg); border: 2px solid currentColor; padding: 3px 10px; font-family: var(--font-type); letter-spacing: .18em; text-transform: uppercase; }
 /* ticket notches */
 .notch { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--color-bg); z-index: 3; }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) { .rec { animation: none; } }

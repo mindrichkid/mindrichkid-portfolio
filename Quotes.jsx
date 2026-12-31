@@ -14,7 +14,7 @@ export function QuoteRotator({ className = '' }) {
   }, [])
 
   return (
-    <figure className={`grid border-l-2 border-accent/80 pl-4 ${className}`} aria-live="off">
+    <figure className={`grid before:mb-3 before:block before:h-[2px] before:w-10 before:bg-accent ${className}`} aria-live="off">
       {QUOTES.map((q, n) => (
         <blockquote
           key={q}
